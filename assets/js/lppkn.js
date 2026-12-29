@@ -96,6 +96,8 @@
     portalSearchQuery: "",
     selectedBuilderProgramId: null,
     selectedBuilderSurveyId: null,
+    adminProgramFilter: null, // active programId partition
+    adminStatusFilter: "all", // all | active | draft | coming_soon
     builderViewMode: "board", // board | survey | program
     builderBoardSearchQuery: "",
     draggedSurveyId: null,
@@ -174,6 +176,17 @@
       "takerSubmitBtn",
       "takerResetBtn",
       "builderView",
+      "adminKpiPrograms",
+      "adminKpiSurveys",
+      "adminKpiResponses",
+      "adminProgramNav",
+      "adminPartitionPanel",
+      "adminToolsMenu",
+      "adminStageTitle",
+      "adminStageStatusPill",
+      "adminStageDesc",
+      "adminEditActiveProgBtn",
+      "adminStatusFilterBar",
       "syncCloudBtn",
       "newProgramBtn",
       "importJsonBtn",
@@ -307,64 +320,143 @@
     ];
   }
 
+  function buildMhlqQuestions() {
+    const items = [
+      {
+        id: "mhlq_q1",
+        text: "Senaman fizikal menyumbang kepada kesihatan mental yang baik.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q2",
+        text: "Kecelaruan mental tidak menjejaskan tingkah laku seseorang.",
+        reverseScored: true,
+      },
+      {
+        id: "mhlq_q3",
+        text: "Tidur yang mencukupi dan berkualiti menyumbang kepada kesihatan mental yang baik.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q4",
+        text: "Jika saya mengalami masalah kesihatan mental, saya akan mendapatkan bantuan daripada ahli psikologi.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q5",
+        text: "Kecelaruan mental tidak menjejaskan perasaan atau emosi seseorang.",
+        reverseScored: true,
+      },
+      {
+        id: "mhlq_q6",
+        text: "Hanya golongan dewasa sahaja yang boleh mengalami masalah kesihatan mental.",
+        reverseScored: true,
+      },
+      {
+        id: "mhlq_q7",
+        text: "Seseorang yang mengalami kemurungan berasa sangat sedih dan tertekan.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q8",
+        text: "Jika orang yang rapat dengan saya mengalami kecelaruan mental, saya akan menggalakkannya mendapatkan bantuan pakar psikiatri.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q9",
+        text: "Melakukan aktiviti yang menyeronokkan menyumbang kepada kesihatan mental yang baik.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q10",
+        text: "Individu yang menghidap skizofrenia biasanya mengalami delusi (contohnya, mempercayai diri sentiasa diekori atau diperhatikan).",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q11",
+        text: "Seseorang yang mengalami kecelaruan kebimbangan (anxiety) boleh menjadi panik dalam situasi yang ditakutinya.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q12",
+        text: "Perubahan pada fungsi otak boleh menyumbang kepada berlakunya kecelaruan mental.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q13",
+        text: "Pemakanan yang seimbang menyumbang kepada kesihatan mental yang baik.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q14",
+        text: "Tempoh masa sesuatu simptom berlarutan merupakan antara kriteria penting untuk mendiagnosis kecelaruan mental.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q15",
+        text: "Penggunaan alkohol secara berlebihan boleh menyebabkan masalah atau kecelaruan mental.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_q16",
+        text: "Jika orang yang rapat dengan saya mengalami kecelaruan mental, saya akan menggalakkannya berjumpa ahli psikologi.",
+        reverseScored: false,
+      },
+    ];
+
+    return items.map((item) => ({
+      id: item.id,
+      type: "likert",
+      text: item.text,
+      helpText: "",
+      required: true,
+      reverseScored: item.reverseScored,
+      options: LIKERT_PRESETS.agree5.options.map((o, idx) => ({
+        id: `${item.id}_o${idx + 1}`,
+        label: o.label,
+        value: o.value,
+      })),
+    }));
+  }
+
   function getDefaultSurveys() {
     return [
       {
         id: "hope_s1",
         programId: "hope",
-        code: "HOPE 1",
-        title: "Kaji Selidik HOPE 1",
+        code: "MHLQ",
+        title: "Soal Selidik Literasi Kesihatan Mental (MHLq-SVa)",
         status: "active",
-        isStarterTemplate: true,
+        isStarterTemplate: false,
         collectRespondentInfo: true,
         scoringEnabled: true,
         description:
-          "Templat permulaan pertama untuk program HOPE. Ubah suai melalui Mod Pembina.",
-        questions: [
-          {
-            id: "hope_q1",
-            type: "likert",
-            text: "Contoh soalan skala 1 hingga 5 untuk HOPE 1 (sila gantikan dengan soalan rasmi anda).",
-            helpText: "Pilih satu tahap yang paling hampir dengan keadaan anda.",
-            required: true,
-            reverseScored: false,
-            options: LIKERT_PRESETS.agree5.options.map((o, idx) => ({
-              id: `hope_q1_o${idx + 1}`,
-              label: o.label,
-              value: o.value,
-            })),
-          },
-          {
-            id: "hope_q2",
-            type: "short_text",
-            text: "Catatan atau maklum balas tambahan responden (contoh soalan teks pendek).",
-            helpText: "Tidak wajib diisi.",
-            required: false,
-            reverseScored: false,
-            options: [],
-          },
-        ],
+          "Soal selidik 16 item (skala 1 hingga 5) bagi menilai literasi kesihatan mental merangkumi pengetahuan, kepercayaan salah, bantuan awal, dan strategi bantu diri.",
+        questions: buildMhlqQuestions(),
         scoreBands: [
           {
-            id: "hope_b1",
-            min: 1,
-            max: 2,
-            label: "Rendah",
-            description: "Julat permulaan contoh. Kemas kini tafsiran rasmi di Mod Pembina.",
+            id: "mhlq_b1",
+            min: 16,
+            max: 37,
+            label: "Literasi Kesihatan Mental Rendah",
+            description:
+              "Tahap pemahaman asas, strategi bantu diri, dan kesedaran mencari bantuan masih rendah. Disarankan mengikuti sesi pendidikan kesihatan mental serta mendapatkan bimbingan profesional jika diperlukan.",
           },
           {
-            id: "hope_b2",
-            min: 3,
-            max: 3,
-            label: "Sederhana",
-            description: "Julat permulaan contoh. Kemas kini tafsiran rasmi di Mod Pembina.",
+            id: "mhlq_b2",
+            min: 38,
+            max: 58,
+            label: "Literasi Kesihatan Mental Sederhana",
+            description:
+              "Mempunyai pengetahuan asas kesihatan mental yang memadai, namun masih boleh diperkukuh dari aspek mengenali simptom, mengurangkan stereotaip, dan langkah mencari bantuan awal.",
           },
           {
-            id: "hope_b3",
-            min: 4,
-            max: 5,
-            label: "Tinggi",
-            description: "Julat permulaan contoh. Kemas kini tafsiran rasmi di Mod Pembina.",
+            id: "mhlq_b3",
+            min: 59,
+            max: 80,
+            label: "Literasi Kesihatan Mental Tinggi",
+            description:
+              "Mempunyai kefahaman yang baik tentang masalah kesihatan mental, kurang dipengaruhi stereotaip, serta bersedia mengamalkan strategi bantu diri dan mendapatkan bantuan profesional.",
           },
         ],
       },
@@ -660,6 +752,20 @@
 
     if (loadedSurveys) {
       state.surveys = loadedSurveys;
+      const defaultMhlq = getDefaultSurveys().find((s) => s.id === "hope_s1");
+      if (defaultMhlq) {
+        const legacyIdx = state.surveys.findIndex(
+          (s) =>
+            s.id === "hope_s1" &&
+            s.isStarterTemplate &&
+            s.questions.length === 2 &&
+            s.questions[0]?.id === "hope_q1"
+        );
+        if (legacyIdx !== -1) {
+          state.surveys[legacyIdx] = defaultMhlq;
+          saveSurveys(false, "none");
+        }
+      }
     } else {
       state.surveys = getDefaultSurveys();
       saveSurveys(false, "none");
@@ -687,9 +793,8 @@
   function applyStorageModeCopy() {
     const cloud = isCloudEnabled();
     if (dom.respConsentText) {
-      dom.respConsentText.textContent = cloud
-        ? "Saya bersetuju maklumat dan jawapan ini direkodkan ke sistem Google Sheets LPPKN."
-        : "Saya bersetuju maklumat dan jawapan ini direkodkan secara setempat dalam pelayar ini.";
+      dom.respConsentText.textContent =
+        "Saya bersetuju maklumat dan jawapan ini akan direkodkan.";
     }
     if (dom.syncCloudBtn) {
       dom.syncCloudBtn.classList.toggle("hidden", !(cloud && isAdminUnlocked()));
@@ -1025,6 +1130,7 @@
         const s = getSurveyById(targetId);
         if (s) {
           state.selectedBuilderProgramId = s.programId;
+          state.adminProgramFilter = s.programId;
           state.selectedBuilderSurveyId = s.id;
           state.builderViewMode = "survey";
         } else {
@@ -1756,11 +1862,9 @@
       dom.resultScorePanel.classList.add("hidden");
     }
 
-    dom.resultSavedNote.textContent = isCloud
-      ? "Jawapan telah dihantar dan direkodkan ke sistem Google Sheets LPPKN."
-      : saved
-        ? "Jawapan telah disimpan secara setempat dalam pelayar ini."
-        : "Ralat: jawapan tidak dapat disimpan ke localStorage pelayar.";
+    dom.resultSavedNote.textContent = saved
+      ? "Jawapan anda telah disimpan!"
+      : "Ralat: jawapan tidak dapat disimpan.";
 
     dom.resultAnswerList.innerHTML = record.answers
       .map(
@@ -1847,11 +1951,64 @@
     state.selectedBuilderProgramId = targetProgramId;
     saveSurveys();
     renderBuilder();
-    showGlobalAlert(`"${survey.title}" dipindahkan ke lajur ${targetProg.code}.`, "info");
+    showGlobalAlert(`"${survey.title}" dipindahkan ke program ${targetProg.code}.`, "info");
     return true;
   }
 
+  function getActiveAdminProgram() {
+    if (state.programs.length === 0) {
+      state.adminProgramFilter = null;
+      return null;
+    }
+    let prog = state.adminProgramFilter ? getProgramById(state.adminProgramFilter) : null;
+    if (!prog) {
+      prog = state.programs[0];
+      state.adminProgramFilter = prog.id;
+    }
+    return prog;
+  }
+
+  function renderAdminSidebar() {
+    if (dom.adminKpiPrograms) dom.adminKpiPrograms.textContent = String(state.programs.length);
+    if (dom.adminKpiSurveys) dom.adminKpiSurveys.textContent = String(state.surveys.length);
+    if (dom.adminKpiResponses) dom.adminKpiResponses.textContent = String(state.responses.length);
+
+    const activeProg = getActiveAdminProgram();
+    if (!dom.adminProgramNav) return;
+    dom.adminProgramNav.innerHTML = "";
+
+    if (!activeProg) {
+      dom.adminProgramNav.classList.add("hidden");
+      return;
+    }
+
+    dom.adminProgramNav.classList.remove("hidden");
+
+    state.programs.forEach((program, idx) => {
+      const count = getSurveysForProgram(program.id).length;
+      const theme = getProgramTheme(program, idx);
+      const isSelected = program.id === activeProg.id;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "admin-partition-tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+      btn.setAttribute("aria-controls", "adminPartitionPanel");
+      btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+      btn.dataset.selectProgram = program.id;
+      btn.dataset.dropProgram = program.id;
+      btn.dataset.theme = theme;
+      btn.innerHTML = `
+        <span class="admin-prog-dot" aria-hidden="true"></span>
+        <span>${escapeHtml(program.title)}</span>
+        <span class="admin-tab-count">${count}</span>
+      `;
+      dom.adminProgramNav.appendChild(btn);
+    });
+  }
+
   function renderBuilder() {
+    renderAdminSidebar();
     dom.newSurveyBtn.disabled = state.programs.length === 0;
 
     if (state.builderViewMode === "board") {
@@ -1906,85 +2063,167 @@
   function renderBuilderKanbanBoard() {
     dom.builderKanbanBoard.innerHTML = "";
 
-    if (state.programs.length === 0) {
+    const activeProg = getActiveAdminProgram();
+    if (!activeProg) {
+      if (dom.adminPartitionPanel) dom.adminPartitionPanel.classList.add("hidden");
       dom.builderBoardEmpty.classList.remove("hidden");
       return;
     }
 
+    if (dom.adminPartitionPanel) dom.adminPartitionPanel.classList.remove("hidden");
     dom.builderBoardEmpty.classList.add("hidden");
+
+    const progIdx = state.programs.indexOf(activeProg);
+    const theme = getProgramTheme(activeProg, progIdx);
+
+    if (dom.adminPartitionPanel) {
+      dom.adminPartitionPanel.dataset.theme = theme;
+      dom.adminPartitionPanel.dataset.dropProgram = activeProg.id;
+    }
+
+    if (dom.adminStageTitle) dom.adminStageTitle.textContent = activeProg.title;
+    if (dom.adminStageDesc) {
+      dom.adminStageDesc.textContent =
+        activeProg.description || "Tiada penerangan program.";
+    }
+    if (dom.adminStageStatusPill) {
+      const pillCls =
+        activeProg.status === "active"
+          ? "pill pill-active"
+          : activeProg.status === "coming_soon"
+            ? "pill pill-warm"
+            : "pill pill-muted";
+      dom.adminStageStatusPill.className = pillCls;
+      dom.adminStageStatusPill.textContent =
+        STATUS_LABELS[activeProg.status] || activeProg.status;
+    }
+    if (dom.adminEditActiveProgBtn) {
+      dom.adminEditActiveProgBtn.classList.remove("hidden");
+      dom.adminEditActiveProgBtn.dataset.editProgram = activeProg.id;
+    }
+    if (dom.builderBoardSearch) {
+      dom.builderBoardSearch.placeholder = `Cari kaji selidik dalam ${activeProg.title}...`;
+    }
+
+    if (dom.adminStatusFilterBar) {
+      dom.adminStatusFilterBar
+        .querySelectorAll("[data-admin-status]")
+        .forEach((chip) => {
+          chip.setAttribute(
+            "aria-pressed",
+            chip.dataset.adminStatus === state.adminStatusFilter ? "true" : "false"
+          );
+        });
+    }
+
     const q = state.builderBoardSearchQuery.trim().toLowerCase();
+    const statusFilter = state.adminStatusFilter;
+    const allInProg = getSurveysForProgram(activeProg.id);
+    const filtered = allInProg.filter((s) => {
+      if (statusFilter !== "all" && s.status !== statusFilter) return false;
+      if (!q) return true;
+      return (
+        s.title.toLowerCase().includes(q) ||
+        s.code.toLowerCase().includes(q) ||
+        s.description.toLowerCase().includes(q)
+      );
+    });
 
-    state.programs.forEach((program, idx) => {
-      const col = document.createElement("section");
-      const isComingSoon = program.status === "coming_soon";
-      col.className = isComingSoon ? "kanban-col kanban-col-soon" : "kanban-col";
-      col.dataset.theme = getProgramTheme(program, idx);
-      col.dataset.dropProgram = program.id;
-      col.setAttribute("aria-label", `Lajur Pembina ${program.title}`);
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "admin-partition-empty";
 
-      const allInProg = getSurveysForProgram(program.id);
-      const filtered = q
-        ? allInProg.filter(
-            (s) =>
-              s.title.toLowerCase().includes(q) ||
-              s.code.toLowerCase().includes(q)
-          )
-        : allInProg;
-
-      const cardsHtml =
-        filtered.length === 0
-          ? `<div class="kanban-col-empty">${
-              q ? "Tiada kad sepadan." : "Belum ada kaji selidik."
-            }</div>`
-          : filtered
-              .map((survey) => {
-                const pillClass =
-                  survey.status === "active" ? "pill pill-active" : "pill pill-muted";
-                const respCount = getResponsesForSurvey(survey.id).length;
-                const moveOptions = state.programs
-                  .map(
-                    (p) =>
-                      `<option value="${escapeHtml(p.id)}" ${p.id === survey.programId ? "selected" : ""}>Pindah: ${escapeHtml(p.title)}</option>`
-                  )
-                  .join("");
-
-                return `
-                  <article class="kanban-card" draggable="true" data-drag-survey="${escapeHtml(survey.id)}">
-                    <div class="kanban-card-top">
-                      <span class="card-kicker">${escapeHtml(survey.code)}</span>
-                      <span class="${pillClass}">${escapeHtml(STATUS_LABELS[survey.status] || survey.status)}</span>
-                    </div>
-                    <h4 class="kanban-card-title">${escapeHtml(survey.title)}</h4>
-                    <span class="card-meta">${survey.questions.length} soalan · ${respCount} jawapan</span>
-                    <div class="kanban-card-actions">
-                      <button type="button" class="btn btn-card-soft btn-sm" data-builder-edit-survey="${escapeHtml(survey.id)}">Edit</button>
-                      <button type="button" class="btn btn-secondary btn-sm" data-builder-preview-survey="${escapeHtml(survey.id)}" ${survey.questions.length === 0 ? "disabled" : ""}>Uji</button>
-                      <select class="kanban-move-select" data-move-survey="${escapeHtml(survey.id)}" aria-label="Pindah ${escapeHtml(survey.title)} ke program">
-                        ${moveOptions}
-                      </select>
-                    </div>
-                  </article>
-                `;
-              })
-              .join("");
-
-      col.innerHTML = `
-        <div class="kanban-col-head">
-          <div class="kanban-col-title-group">
-            <h3 class="kanban-col-title">${escapeHtml(program.title)}</h3>
-            <span class="kanban-col-count">${allInProg.length}</span>
-          </div>
-          <button type="button" class="btn btn-ghost col-settings-btn" data-edit-program="${escapeHtml(program.id)}">
-            Edit
+      if (allInProg.length === 0) {
+        empty.innerHTML = `
+          <p>Belum ada kaji selidik dalam ${escapeHtml(activeProg.title)}.</p>
+          <button type="button" class="btn btn-secondary" data-add-survey-program="${escapeHtml(activeProg.id)}">
+            + Tambah Kaji Selidik
           </button>
+        `;
+      } else {
+        const otherMatches = q
+          ? state.programs
+              .filter((p) => p.id !== activeProg.id)
+              .map((p) => ({
+                program: p,
+                count: getSurveysForProgram(p.id).filter((s) => {
+                  if (statusFilter !== "all" && s.status !== statusFilter) return false;
+                  return (
+                    s.title.toLowerCase().includes(q) ||
+                    s.code.toLowerCase().includes(q) ||
+                    s.description.toLowerCase().includes(q)
+                  );
+                }).length,
+              }))
+              .filter((x) => x.count > 0)
+          : [];
+
+        const jumpHtml =
+          otherMatches.length > 0
+            ? `<div class="admin-other-matches">${otherMatches
+                .map(
+                  (m) =>
+                    `<button type="button" class="btn btn-secondary" data-jump-program="${escapeHtml(m.program.id)}">Lihat dalam ${escapeHtml(m.program.title)} (${m.count})</button>`
+                )
+                .join("")}</div>`
+            : "";
+
+        empty.innerHTML = `
+          <p>Tiada kaji selidik sepadan dalam ${escapeHtml(activeProg.title)}.</p>
+          ${jumpHtml}
+        `;
+      }
+
+      dom.builderKanbanBoard.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach((survey) => {
+      const row = document.createElement("article");
+      row.className = "admin-survey-row";
+      row.setAttribute("draggable", "true");
+      row.dataset.dragSurvey = survey.id;
+
+      const pillClass =
+        survey.status === "active"
+          ? "pill pill-active"
+          : survey.status === "coming_soon"
+            ? "pill pill-warm"
+            : "pill pill-muted";
+      const respCount = getResponsesForSurvey(survey.id).length;
+      const metaParts = [
+        `${survey.questions.length} soalan`,
+        `${respCount} jawapan`,
+        survey.scoringEnabled ? "Ada skor" : "Tiada skor",
+      ];
+      if (survey.isStarterTemplate) metaParts.push("Templat");
+
+      const moveOptions = state.programs
+        .map(
+          (p) =>
+            `<option value="${escapeHtml(p.id)}" ${p.id === survey.programId ? "selected" : ""}>${escapeHtml(p.title)}</option>`
+        )
+        .join("");
+
+      row.innerHTML = `
+        <div class="admin-survey-row-info">
+          <div class="admin-survey-row-top">
+            <h4 class="admin-survey-row-title">${escapeHtml(survey.title)}</h4>
+            <span class="admin-survey-code">${escapeHtml(survey.code)}</span>
+            <span class="${pillClass}">${escapeHtml(STATUS_LABELS[survey.status] || survey.status)}</span>
+          </div>
+          <p class="admin-survey-meta-line">${escapeHtml(metaParts.join(" · "))}</p>
         </div>
-        <div class="kanban-col-cards">${cardsHtml}</div>
-        <button type="button" class="btn kanban-col-add-btn" data-add-survey-program="${escapeHtml(program.id)}">
-          + Tambah kaji selidik
-        </button>
+        <div class="admin-survey-row-actions">
+          <button type="button" class="admin-row-btn admin-row-btn-edit" data-builder-edit-survey="${escapeHtml(survey.id)}">Edit Soalan</button>
+          <button type="button" class="admin-row-btn admin-row-btn-test" data-builder-preview-survey="${escapeHtml(survey.id)}" ${survey.questions.length === 0 ? "disabled" : ""}>Uji</button>
+          <select class="admin-row-move" data-move-survey="${escapeHtml(survey.id)}" aria-label="Pindah ${escapeHtml(survey.title)} ke program">
+            ${moveOptions}
+          </select>
+        </div>
       `;
 
-      dom.builderKanbanBoard.appendChild(col);
+      dom.builderKanbanBoard.appendChild(row);
     });
   }
 
@@ -2616,7 +2855,9 @@
     // Admin gate & passcode controls (admin page only)
     if (dom.adminBrandBtn) {
       dom.adminBrandBtn.addEventListener("click", () => {
-        if (isAdminUnlocked()) switchMode("builder");
+        if (isAdminUnlocked()) {
+          switchMode("builder");
+        }
       });
     }
 
@@ -2866,7 +3107,16 @@
       else if (dom.saveModal && !dom.saveModal.classList.contains("hidden")) closeSaveModal();
       else if (dom.confirmModal && !dom.confirmModal.classList.contains("hidden")) closeConfirmModal();
       else if (dom.resultModal && !dom.resultModal.classList.contains("hidden")) closeResultModal();
+      else if (dom.adminToolsMenu && dom.adminToolsMenu.open) dom.adminToolsMenu.open = false;
     });
+
+    if (dom.adminToolsMenu) {
+      document.addEventListener("click", (e) => {
+        if (dom.adminToolsMenu.open && !dom.adminToolsMenu.contains(e.target)) {
+          dom.adminToolsMenu.open = false;
+        }
+      });
+    }
 
     if (!dom.builderView) return;
 
@@ -2882,6 +3132,7 @@
       };
       state.programs.push(newProg);
       state.selectedBuilderProgramId = newProg.id;
+      state.adminProgramFilter = newProg.id;
       state.selectedBuilderSurveyId = null;
       state.builderViewMode = "program";
       savePrograms();
@@ -2892,6 +3143,7 @@
     if (dom.syncCloudBtn) {
       dom.syncCloudBtn.addEventListener("click", () => {
         if (!isCloudEnabled()) return;
+        if (dom.adminToolsMenu) dom.adminToolsMenu.open = false;
         const btn = dom.syncCloudBtn;
         const origLabel = btn.textContent;
         btn.disabled = true;
@@ -2925,19 +3177,108 @@
 
     dom.newProgramBtn.addEventListener("click", createNewProgram);
     dom.builderEmptyNewProgBtn.addEventListener("click", createNewProgram);
-    dom.newSurveyBtn.addEventListener("click", () => createSurveyInSelectedProgram());
+    dom.newSurveyBtn.addEventListener("click", () => {
+      const activeProg = getActiveAdminProgram();
+      createSurveyInSelectedProgram(activeProg ? activeProg.id : null);
+    });
     dom.backToBuilderBoardBtn.addEventListener("click", () => {
       state.builderViewMode = "board";
       renderBuilder();
     });
 
-    dom.importJsonBtn.addEventListener("click", () => dom.importFileInput.click());
+    if (dom.adminProgramNav) {
+      dom.adminProgramNav.addEventListener("click", (e) => {
+        const btn = e.target.closest ? e.target.closest("[data-select-program]") : null;
+        if (!btn) return;
+        const pid = btn.dataset.selectProgram;
+        state.adminProgramFilter = pid;
+        state.selectedBuilderProgramId = pid;
+        state.builderViewMode = "board";
+        renderBuilder();
+      });
+
+      dom.adminProgramNav.addEventListener("keydown", (e) => {
+        const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+        if (!keys.includes(e.key) || state.programs.length < 2) return;
+        e.preventDefault();
+        const curIdx = Math.max(
+          0,
+          state.programs.findIndex((p) => p.id === state.adminProgramFilter)
+        );
+        let nextIdx = curIdx;
+        if (e.key === "ArrowRight") nextIdx = (curIdx + 1) % state.programs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (curIdx - 1 + state.programs.length) % state.programs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = state.programs.length - 1;
+        const nextProg = state.programs[nextIdx];
+        if (!nextProg) return;
+        state.adminProgramFilter = nextProg.id;
+        state.selectedBuilderProgramId = nextProg.id;
+        state.builderViewMode = "board";
+        renderBuilder();
+        const activeTab = dom.adminProgramNav.querySelector(`[data-select-program="${CSS.escape(nextProg.id)}"]`);
+        if (activeTab && typeof activeTab.focus === "function") activeTab.focus();
+      });
+
+      dom.adminProgramNav.addEventListener("dragover", (e) => {
+        const btn = e.target.closest ? e.target.closest("[data-drop-program]") : null;
+        if (!btn) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+        btn.classList.add("is-drag-over");
+      });
+
+      dom.adminProgramNav.addEventListener("dragleave", (e) => {
+        const btn = e.target.closest ? e.target.closest("[data-drop-program]") : null;
+        if (!btn) return;
+        if (!btn.contains(e.relatedTarget)) btn.classList.remove("is-drag-over");
+      });
+
+      dom.adminProgramNav.addEventListener("drop", (e) => {
+        const btn = e.target.closest ? e.target.closest("[data-drop-program]") : null;
+        if (!btn) return;
+        e.preventDefault();
+        btn.classList.remove("is-drag-over");
+        const draggedId =
+          (e.dataTransfer && e.dataTransfer.getData("text/plain")) ||
+          state.draggedSurveyId;
+        state.draggedSurveyId = null;
+        if (draggedId) moveSurveyToProgram(draggedId, btn.dataset.dropProgram);
+      });
+    }
+
+    if (dom.adminEditActiveProgBtn) {
+      dom.adminEditActiveProgBtn.addEventListener("click", () => {
+        const activeProg = getActiveAdminProgram();
+        const pid = dom.adminEditActiveProgBtn.dataset.editProgram || (activeProg ? activeProg.id : null);
+        if (!pid) return;
+        state.selectedBuilderProgramId = pid;
+        state.builderViewMode = "program";
+        renderBuilder();
+        dom.progTitle.focus();
+      });
+    }
+
+    if (dom.adminStatusFilterBar) {
+      dom.adminStatusFilterBar.addEventListener("click", (e) => {
+        const chip = e.target.closest ? e.target.closest("[data-admin-status]") : null;
+        if (!chip) return;
+        state.adminStatusFilter = chip.dataset.adminStatus;
+        renderBuilderKanbanBoard();
+      });
+    }
+
+    dom.importJsonBtn.addEventListener("click", () => {
+      if (dom.adminToolsMenu) dom.adminToolsMenu.open = false;
+      dom.importFileInput.click();
+    });
     dom.importFileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (file) handleImportFile(file);
     });
 
     dom.exportAllBtn.addEventListener("click", () => {
+      if (dom.adminToolsMenu) dom.adminToolsMenu.open = false;
       const payload = {
         exportedAt: new Date().toISOString(),
         programs: state.programs,
@@ -2952,6 +3293,7 @@
     });
 
     dom.resetDefaultsBtn.addEventListener("click", () => {
+      if (dom.adminToolsMenu) dom.adminToolsMenu.open = false;
       openConfirmModal(
         "Tetap semula templat?",
         "Senarai program dan kaji selidik akan digantikan dengan templat asal HOPE, BEST, dan Akan Datang. Rekod jawapan sedia ada kekal.",
@@ -2960,6 +3302,8 @@
           state.surveys = getDefaultSurveys();
           state.selectedBuilderProgramId = state.programs[0].id;
           state.selectedBuilderSurveyId = getSurveysForProgram(state.programs[0].id)[0]?.id || null;
+          state.adminProgramFilter = state.programs[0].id;
+          state.adminStatusFilter = "all";
           state.builderViewMode = "board";
           state.builderBoardSearchQuery = "";
           dom.builderBoardSearch.value = "";
@@ -2983,11 +3327,13 @@
       const previewBtn = e.target.closest("[data-builder-preview-survey]");
       const editProgBtn = e.target.closest("[data-edit-program]");
       const addInProgBtn = e.target.closest("[data-add-survey-program]");
+      const jumpProgBtn = e.target.closest("[data-jump-program]");
 
       if (editSurveyBtn) {
         const s = getSurveyById(editSurveyBtn.dataset.builderEditSurvey);
         if (!s) return;
         state.selectedBuilderProgramId = s.programId;
+        state.adminProgramFilter = s.programId;
         state.selectedBuilderSurveyId = s.id;
         state.builderViewMode = "survey";
         renderBuilder();
@@ -3003,6 +3349,11 @@
         dom.progTitle.focus();
       } else if (addInProgBtn) {
         createSurveyInSelectedProgram(addInProgBtn.dataset.addSurveyProgram);
+      } else if (jumpProgBtn) {
+        const pid = jumpProgBtn.dataset.jumpProgram;
+        state.adminProgramFilter = pid;
+        state.selectedBuilderProgramId = pid;
+        renderBuilder();
       }
     });
 
@@ -3029,6 +3380,11 @@
       dom.builderKanbanBoard
         .querySelectorAll(".is-dragging, .is-drag-over")
         .forEach((el) => el.classList.remove("is-dragging", "is-drag-over"));
+      if (dom.adminProgramNav) {
+        dom.adminProgramNav
+          .querySelectorAll(".is-drag-over")
+          .forEach((el) => el.classList.remove("is-drag-over"));
+      }
     });
 
     dom.builderKanbanBoard.addEventListener("dragover", (e) => {
@@ -3130,6 +3486,9 @@
           state.selectedBuilderSurveyId = state.selectedBuilderProgramId
             ? getSurveysForProgram(state.selectedBuilderProgramId)[0]?.id || null
             : null;
+          if (state.adminProgramFilter === program.id) {
+            state.adminProgramFilter = state.programs[0]?.id || null;
+          }
           state.builderViewMode = "board";
           savePrograms();
           saveSurveys();
@@ -3145,6 +3504,7 @@
       if (!p) return;
       p.title = dom.progTitle.value;
       dom.progEditorHeadTitle.textContent = p.title;
+      renderAdminSidebar();
       savePrograms();
     });
 
@@ -3304,10 +3664,11 @@
       if (!getProgramById(targetPid) || targetPid === s.programId) return;
       s.programId = targetPid;
       state.selectedBuilderProgramId = targetPid;
+      state.adminProgramFilter = targetPid;
       saveSurveys();
       renderBuilder();
       const destProg = getProgramById(targetPid);
-      showGlobalAlert(`"${s.title}" dipindahkan ke lajur ${destProg.code}.`, "info");
+      showGlobalAlert(`"${s.title}" dipindahkan ke program ${destProg.code}.`, "info");
     });
 
     dom.settingStatus.addEventListener("change", () => {
@@ -3622,6 +3983,7 @@
           if (!isCloudEnabled()) {
             state.responses = state.responses.filter((r) => r.surveyId !== s.id);
             saveResponses();
+            renderAdminSidebar();
             renderResponsesTab(s);
             showGlobalAlert(`Semua jawapan ${s.code} dipadam.`, "info");
             return;
@@ -3643,6 +4005,7 @@
               }
               state.responses = state.responses.filter((r) => r.surveyId !== s.id);
               saveResponses();
+              renderAdminSidebar();
               renderResponsesTab(s);
               showGlobalAlert(`Semua jawapan ${s.code} dipadam.`, "info");
             })

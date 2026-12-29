@@ -24,18 +24,18 @@
         </button>
 
         <nav class="top-nav admin-top-actions" aria-label="Navigasi pentadbir">
-          <a href="index.html" class="btn btn-secondary">Lihat Portal</a>
+          <a href="index.html" class="admin-nav-link">Lihat Portal</a>
           <button
             type="button"
             id="changePasscodeBtn"
-            class="btn btn-secondary hidden"
+            class="admin-nav-link hidden"
           >
             Tukar Kod Laluan
           </button>
           <button
             type="button"
             id="adminLockBtn"
-            class="btn btn-ghost-danger hidden"
+            class="admin-nav-link admin-nav-danger hidden"
           >
             Kunci
           </button>
@@ -61,7 +61,7 @@
           <div>
             <h1 id="adminGateTitle">Akses Pentadbir</h1>
             <p class="page-lead">
-              Masukkan kod laluan untuk membuka Mod Pembina Kaji Selidik LPPKN.
+              Masukkan kod laluan untuk membuka Mod Pembina Kaji Selidik.
             </p>
           </div>
 
@@ -92,507 +92,642 @@
         </div>
       </section>
 
-      <!-- VIEW C: ADMIN BUILDER -->
+      <!-- VIEW C: ADMIN BUILDER (PARTITIONED BY PROGRAM) -->
       <section
         id="builderView"
         class="view-section hidden"
         aria-labelledby="builderTitle"
       >
-        <div class="builder-header">
-          <div>
-            <h2 id="builderTitle" class="builder-title">
-              Pembina Kaji Selidik
-            </h2>
-            <p class="page-lead">
-              Urus program, soalan, dan pemarkahan. Semua perubahan disimpan
-              secara automatik.
-            </p>
-          </div>
-          <div class="builder-toolbar">
-            <button
-              type="button"
-              id="syncCloudBtn"
-              class="btn btn-secondary hidden"
-            >
-              Muat Semula
-            </button>
-            <button type="button" id="newProgramBtn" class="btn btn-secondary">
-              + Program Baru
-            </button>
-            <button type="button" id="importJsonBtn" class="btn btn-secondary">
-              Import JSON
-            </button>
-            <input
-              type="file"
-              id="importFileInput"
-              accept=".json,application/json"
-              class="sr-only"
-              tabindex="-1"
-            />
-            <button type="button" id="exportAllBtn" class="btn btn-secondary">
-              Eksport Semua
-            </button>
-            <button
-              type="button"
-              id="resetDefaultsBtn"
-              class="btn btn-ghost-danger"
-            >
-              Reset
-            </button>
-            <button type="button" id="newSurveyBtn" class="btn btn-primary">
-              + Kaji Selidik Baru
-            </button>
-          </div>
-        </div>
+        <div class="admin-shell">
+          <!-- BOARD / PARTITIONED PROGRAM VIEW -->
+          <div id="builderBoardView">
+            <div class="admin-top-head">
+              <div class="admin-top-head-info">
+                <h2 id="builderTitle" class="admin-page-title">
+                  Pembina Kaji Selidik
+                </h2>
+                <p class="admin-summary-line" aria-live="polite">
+                  <span id="adminKpiPrograms">0</span> program ·
+                  <span id="adminKpiSurveys">0</span> kaji selidik ·
+                  <span id="adminKpiResponses">0</span> jawapan
+                </p>
+              </div>
 
-        <div id="builderBoardView">
-          <div class="board-toolbar">
-            <div class="board-search-wrap">
-              <label for="builderBoardSearch" class="sr-only">Cari kad kaji selidik</label>
-              <input
-                id="builderBoardSearch"
-                type="search"
-                class="search-input"
-                placeholder="Tapis kad mengikut tajuk atau kod..."
-              />
+              <div class="admin-top-head-actions">
+                <button
+                  type="button"
+                  id="newProgramBtn"
+                  class="btn btn-secondary"
+                >
+                  + Program Baru
+                </button>
+                <details id="adminToolsMenu" class="admin-tools-menu">
+                  <summary class="admin-tools-summary">
+                    <span>Alatan</span>
+                  </summary>
+                  <div class="admin-tools-popover">
+                    <button
+                      type="button"
+                      id="syncCloudBtn"
+                      class="admin-tool-item hidden"
+                    >
+                      Muat Semula Awan
+                    </button>
+                    <button
+                      type="button"
+                      id="importJsonBtn"
+                      class="admin-tool-item"
+                    >
+                      Import JSON
+                    </button>
+                    <input
+                      type="file"
+                      id="importFileInput"
+                      accept=".json,application/json"
+                      class="sr-only"
+                      tabindex="-1"
+                    />
+                    <button
+                      type="button"
+                      id="exportAllBtn"
+                      class="admin-tool-item"
+                    >
+                      Eksport Semua (JSON)
+                    </button>
+                    <button
+                      type="button"
+                      id="resetDefaultsBtn"
+                      class="admin-tool-item admin-tool-danger"
+                    >
+                      Reset Templat Asal
+                    </button>
+                  </div>
+                </details>
+              </div>
             </div>
-            <p class="board-helper">
-              Seret kad ke lajur lain atau guna menu Pindah pada kad.
-            </p>
-          </div>
 
-          <div class="kanban-scroll">
+            <!-- PROGRAM PARTITIONS (ONE TAB PER PROGRAM) -->
             <div
-              id="builderKanbanBoard"
-              class="kanban-board"
-              aria-live="polite"
+              id="adminProgramNav"
+              class="admin-partition-tabs"
+              role="tablist"
+              aria-label="Bahagian program"
             ></div>
-          </div>
 
-          <div id="builderBoardEmpty" class="empty-state hidden">
-            <h3>Tiada program wujud</h3>
-            <p>
-              Cipta lajur program pertama anda (contoh: HOPE atau BEST) untuk
-              mula menambah kaji selidik.
-            </p>
-            <button
-              type="button"
-              id="builderEmptyNewProgBtn"
-              class="btn btn-primary"
+            <!-- ACTIVE PROGRAM PARTITION PANEL -->
+            <div
+              id="adminPartitionPanel"
+              class="admin-partition-panel"
+              role="tabpanel"
+              aria-labelledby="adminStageTitle"
             >
-              + Program Baru
-            </button>
-          </div>
-        </div>
+              <div class="admin-partition-head">
+                <div class="admin-stage-title-wrap">
+                  <div class="admin-stage-title-row">
+                    <h3 id="adminStageTitle" class="admin-stage-title">HOPE</h3>
+                    <span
+                      id="adminStageStatusPill"
+                      class="pill pill-active"
+                    ></span>
+                  </div>
+                  <p id="adminStageDesc" class="admin-stage-desc"></p>
+                </div>
 
-        <div id="builderEditorView" class="hidden">
-          <div class="editor-shell">
-            <div class="editor-back-bar">
+                <div class="admin-stage-actions">
+                  <button
+                    type="button"
+                    id="adminEditActiveProgBtn"
+                    class="admin-quiet-btn"
+                  >
+                    Edit Program
+                  </button>
+                  <button
+                    type="button"
+                    id="newSurveyBtn"
+                    class="btn admin-primary-btn"
+                  >
+                    + Kaji Selidik Baru
+                  </button>
+                </div>
+              </div>
+
+              <div class="admin-filter-bar">
+                <div class="admin-search-wrap">
+                  <label for="builderBoardSearch" class="sr-only">
+                    Cari kaji selidik
+                  </label>
+                  <input
+                    id="builderBoardSearch"
+                    type="search"
+                    class="admin-search-input"
+                    placeholder="Cari kaji selidik..."
+                  />
+                </div>
+                <div
+                  id="adminStatusFilterBar"
+                  class="admin-status-chips"
+                  role="group"
+                  aria-label="Tapis mengikut status"
+                >
+                  <button
+                    type="button"
+                    class="admin-status-chip"
+                    data-admin-status="all"
+                    aria-pressed="true"
+                  >
+                    Semua
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-status-chip"
+                    data-admin-status="active"
+                    aria-pressed="false"
+                  >
+                    Aktif
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-status-chip"
+                    data-admin-status="draft"
+                    aria-pressed="false"
+                  >
+                    Draf
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-status-chip"
+                    data-admin-status="coming_soon"
+                    aria-pressed="false"
+                  >
+                    Akan Datang
+                  </button>
+                </div>
+              </div>
+
+              <div
+                id="builderKanbanBoard"
+                class="admin-survey-rows"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <div id="builderBoardEmpty" class="empty-state hidden">
+              <h3>Tiada program wujud</h3>
+              <p>
+                Cipta program pertama anda (contoh: HOPE atau BEST) untuk mula
+                menambah kaji selidik.
+              </p>
               <button
                 type="button"
-                id="backToBuilderBoardBtn"
-                class="btn btn-ghost"
+                id="builderEmptyNewProgBtn"
+                class="btn btn-primary"
               >
-                Kembali ke Papan Kanban
+                + Program Baru
               </button>
-              <span id="editorBreadcrumb" class="meta-text"></span>
             </div>
+          </div>
 
-            <!-- PROGRAM EDITOR -->
-            <div id="programEditorInner" class="hidden">
-              <div class="editor-head">
-                <div>
-                  <p id="progEditorHeadCode" class="card-kicker"></p>
-                  <h3 id="progEditorHeadTitle" class="editor-title">
-                    Edit Program
-                  </h3>
-                  <p id="progSaveStatus" class="save-status" aria-live="polite">
-                    Disimpan secara automatik.
-                  </p>
-                </div>
-                <div class="editor-head-actions">
-                  <button
-                    type="button"
-                    id="saveProgramBtn"
-                    class="btn btn-primary"
-                  >
-                    Simpan
-                  </button>
-                  <button
-                    type="button"
-                    id="closeProgramEditorBtn"
-                    class="btn btn-secondary"
-                  >
-                    Tutup
-                  </button>
-                  <button
-                    type="button"
-                    id="exportProgramBtn"
-                    class="btn btn-secondary"
-                  >
-                    Eksport JSON
-                  </button>
-                  <button
-                    type="button"
-                    id="deleteProgramBtn"
-                    class="btn btn-ghost-danger"
-                  >
-                    Padam Program
-                  </button>
-                </div>
-              </div>
-
-              <div class="editor-card">
-                <h4 class="card-subtitle">Maklumat Program</h4>
-                <div class="settings-grid">
-                  <div class="field-group">
-                    <label for="progTitle">Nama Program</label>
-                    <input
-                      id="progTitle"
-                      type="text"
-                      placeholder="Contoh: HOPE"
-                    />
-                  </div>
-                  <div class="field-group">
-                    <label for="progCode">Kod Ringkas</label>
-                    <input
-                      id="progCode"
-                      type="text"
-                      maxlength="24"
-                      placeholder="Contoh: HOPE"
-                    />
-                  </div>
-                  <div class="field-group">
-                    <label for="progStatus">Status Paparan</label>
-                    <select id="progStatus">
-                      <option value="active">Aktif</option>
-                      <option value="coming_soon">Akan Datang</option>
-                      <option value="draft">Draf</option>
-                    </select>
-                  </div>
-                  <div class="field-group field-span-full">
-                    <label for="progDescription">Penerangan Program</label>
-                    <textarea
-                      id="progDescription"
-                      rows="3"
-                      placeholder="Terangkan kumpulan kaji selidik di bawah program ini."
-                    ></textarea>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- SURVEY EDITOR -->
-            <div id="builderEditorInner">
-              <div class="editor-head">
-                <div>
-                  <p id="editorHeadCode" class="card-kicker"></p>
-                  <h3 id="editorHeadTitle" class="editor-title"></h3>
-                  <p id="saveStatus" class="save-status" aria-live="polite">
-                    Disimpan secara automatik.
-                  </p>
-                </div>
-                <div class="editor-head-actions">
-                  <button
-                    type="button"
-                    id="saveSurveyBtn"
-                    class="btn btn-primary"
-                  >
-                    Simpan
-                  </button>
-                  <button
-                    type="button"
-                    id="previewSurveyBtn"
-                    class="btn btn-secondary"
-                  >
-                    Pratonton &amp; Uji
-                  </button>
-                  <button
-                    type="button"
-                    id="exportOneBtn"
-                    class="btn btn-secondary"
-                  >
-                    Eksport JSON
-                  </button>
-                  <button
-                    type="button"
-                    id="deleteSurveyBtn"
-                    class="btn btn-ghost-danger"
-                  >
-                    Padam
-                  </button>
-                </div>
-              </div>
-
-              <div
-                class="tab-bar"
-                role="tablist"
-                aria-label="Bahagian pembina"
-              >
+          <!-- PROGRAM / SURVEY EDITOR VIEW -->
+          <div id="builderEditorView" class="hidden">
+            <div class="editor-shell">
+              <div class="editor-back-bar">
                 <button
                   type="button"
-                  id="tabQuestions"
-                  class="tab-btn"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="panelQuestions"
-                  tabindex="0"
+                  id="backToBuilderBoardBtn"
+                  class="btn btn-ghost"
                 >
-                  Tetapan &amp; Soalan
+                  Kembali ke Senarai
                 </button>
-                <button
-                  type="button"
-                  id="tabScoring"
-                  class="tab-btn"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="panelScoring"
-                  tabindex="-1"
-                >
-                  Pemarkahan
-                </button>
-                <button
-                  type="button"
-                  id="tabResponses"
-                  class="tab-btn"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="panelResponses"
-                  tabindex="-1"
-                >
-                  Rekod Jawapan (<span id="tabResponseCount">0</span>)
-                </button>
+                <span id="editorBreadcrumb" class="meta-text"></span>
               </div>
 
-              <!-- TAB PANEL 1: SETTINGS & QUESTIONS -->
-              <div
-                id="panelQuestions"
-                class="tab-panel"
-                role="tabpanel"
-                aria-labelledby="tabQuestions"
-              >
-                <div class="editor-card">
-                  <h4 class="card-subtitle">Tetapan Kaji Selidik</h4>
-                  <div class="settings-grid">
-                    <div class="field-group">
-                      <label for="settingTitle">Tajuk Kaji Selidik</label>
-                      <input
-                        id="settingTitle"
-                        type="text"
-                        placeholder="Contoh: Kaji Selidik HOPE 1"
-                      />
-                    </div>
-                    <div class="field-group">
-                      <label for="settingCode">Kod Ringkas</label>
-                      <input
-                        id="settingCode"
-                        type="text"
-                        maxlength="24"
-                        placeholder="Contoh: HOPE 1"
-                      />
-                    </div>
-                    <div class="field-group">
-                      <label for="settingProgram">Program Induk</label>
-                      <select id="settingProgram"></select>
-                    </div>
-                    <div class="field-group">
-                      <label for="settingStatus">Status Paparan</label>
-                      <select id="settingStatus">
-                        <option value="active">Aktif</option>
-                        <option value="coming_soon">Akan Datang</option>
-                        <option value="draft">Draf</option>
-                      </select>
-                    </div>
-                    <div class="field-group field-span-full">
-                      <label for="settingDescription">Penerangan Ringkas</label>
-                      <textarea
-                        id="settingDescription"
-                        rows="2"
-                        placeholder="Terangkan tujuan kaji selidik ini kepada responden."
-                      ></textarea>
-                    </div>
-                  </div>
-                  <div class="settings-checks">
-                    <label class="checkbox-row" for="settingCollectInfo">
-                      <input id="settingCollectInfo" type="checkbox" />
-                      <span>Kumpul maklumat responden (nama, email, telefon)</span>
-                    </label>
-                    <label class="checkbox-row" for="settingScoringEnabled">
-                      <input id="settingScoringEnabled" type="checkbox" />
-                      <span>Aktifkan pemarkahan (kira jumlah skor &amp; julat)</span>
-                    </label>
-                    <label class="checkbox-row" for="settingStarterTemplate">
-                      <input id="settingStarterTemplate" type="checkbox" />
-                      <span>Tanda sebagai templat permulaan</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="questions-header">
-                  <h4 class="card-subtitle">
-                    Senarai Soalan (<span id="builderQuestionCount">0</span>)
-                  </h4>
-                </div>
-
-                <div id="builderQuestionsList" class="builder-questions"></div>
-
-                <div id="builderQuestionsEmpty" class="empty-state compact hidden">
-                  <p>
-                    Belum ada soalan. Pilih jenis soalan di bawah untuk mula.
-                  </p>
-                </div>
-
-                <div class="add-question-bar" aria-label="Tambah soalan baharu">
-                  <p class="add-bar-label">Tambah soalan</p>
-                  <div class="add-btn-group">
-                    <button
-                      type="button"
-                      class="btn btn-secondary btn-add-q"
-                      data-add-type="likert"
+              <!-- PROGRAM EDITOR -->
+              <div id="programEditorInner" class="hidden">
+                <div class="editor-head">
+                  <div>
+                    <p id="progEditorHeadCode" class="card-kicker"></p>
+                    <h3 id="progEditorHeadTitle" class="editor-title">
+                      Edit Program
+                    </h3>
+                    <p
+                      id="progSaveStatus"
+                      class="save-status"
+                      aria-live="polite"
                     >
-                      Skala Likert
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary btn-add-q"
-                      data-add-type="single_choice"
-                    >
-                      Pilihan Tunggal
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary btn-add-q"
-                      data-add-type="multiple_choice"
-                    >
-                      Pelbagai Pilihan
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary btn-add-q"
-                      data-add-type="short_text"
-                    >
-                      Teks Pendek
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary btn-add-q"
-                      data-add-type="long_text"
-                    >
-                      Teks Panjang
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB PANEL 2: SCORING -->
-              <div
-                id="panelScoring"
-                class="tab-panel hidden"
-                role="tabpanel"
-                aria-labelledby="tabScoring"
-              >
-                <div id="scoringDisabledState" class="empty-state hidden">
-                  <h4>Pemarkahan tidak diaktifkan</h4>
-                  <p>
-                    Aktifkan pemarkahan jika anda mahu sistem mengira jumlah skor
-                    dan memadankan julat kategori secara automatik.
-                  </p>
-                  <button
-                    type="button"
-                    id="enableScoringNowBtn"
-                    class="btn btn-primary"
-                  >
-                    Aktifkan Pemarkahan
-                  </button>
-                </div>
-
-                <div id="scoringEnabledContent">
-                  <div class="editor-card bounds-card">
-                    <h4 class="card-subtitle">Ringkasan Julat Skor Semasa</h4>
-                    <p id="scoringBoundsSummary" class="bounds-summary"></p>
-                    <p class="bounds-note">
-                      Skor dikira daripada soalan Skala Likert, Pilihan Tunggal,
-                      dan Pelbagai Pilihan sahaja.
+                      Disimpan secara automatik.
                     </p>
                   </div>
-
-                  <div
-                    id="scoringWarningBanner"
-                    class="notice-banner notice-warm hidden"
-                    role="alert"
-                  ></div>
-
-                  <div class="questions-header">
-                    <h4 class="card-subtitle">Julat Kategori &amp; Tafsiran</h4>
+                  <div class="editor-head-actions">
                     <button
                       type="button"
-                      id="addScoreBandBtn"
-                      class="btn btn-secondary"
+                      id="saveProgramBtn"
+                      class="btn btn-primary"
                     >
-                      + Tambah Julat Skor
-                    </button>
-                  </div>
-
-                  <div id="scoreBandsList" class="bands-list"></div>
-
-                  <div id="scoreBandsEmpty" class="empty-state compact hidden">
-                    <p>
-                      Belum ada julat skor. Tambah julat untuk memaparkan tahap
-                      kategori selepas borang dihantar.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB PANEL 3: RESPONSES -->
-              <div
-                id="panelResponses"
-                class="tab-panel hidden"
-                role="tabpanel"
-                aria-labelledby="tabResponses"
-              >
-                <div class="responses-toolbar">
-                  <p id="responsesSummaryText" class="responses-summary"></p>
-                  <div class="responses-actions">
-                    <button
-                      type="button"
-                      id="exportRespCsvBtn"
-                      class="btn btn-secondary"
-                    >
-                      Eksport CSV
+                      Simpan
                     </button>
                     <button
                       type="button"
-                      id="exportRespJsonBtn"
+                      id="closeProgramEditorBtn"
+                      class="btn btn-secondary"
+                    >
+                      Tutup
+                    </button>
+                    <button
+                      type="button"
+                      id="exportProgramBtn"
                       class="btn btn-secondary"
                     >
                       Eksport JSON
                     </button>
                     <button
                       type="button"
-                      id="clearRespBtn"
+                      id="deleteProgramBtn"
                       class="btn btn-ghost-danger"
                     >
-                      Padam Jawapan
+                      Padam Program
                     </button>
                   </div>
                 </div>
 
-                <div id="responsesList" class="responses-list"></div>
+                <div class="editor-card">
+                  <h4 class="card-subtitle">Maklumat Program</h4>
+                  <div class="settings-grid">
+                    <div class="field-group">
+                      <label for="progTitle">Nama Program</label>
+                      <input
+                        id="progTitle"
+                        type="text"
+                        placeholder="Contoh: HOPE"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="progCode">Kod Ringkas</label>
+                      <input
+                        id="progCode"
+                        type="text"
+                        maxlength="24"
+                        placeholder="Contoh: HOPE"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="progStatus">Status Paparan</label>
+                      <select id="progStatus">
+                        <option value="active">Aktif</option>
+                        <option value="coming_soon">Akan Datang</option>
+                        <option value="draft">Draf</option>
+                      </select>
+                    </div>
+                    <div class="field-group field-span-full">
+                      <label for="progDescription">Penerangan Program</label>
+                      <textarea
+                        id="progDescription"
+                        rows="3"
+                        placeholder="Terangkan kumpulan kaji selidik di bawah program ini."
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                <div id="responsesEmpty" class="empty-state compact hidden">
-                  <h4>Belum ada rekod jawapan</h4>
-                  <p>
-                    Tiada responden telah menghantar kaji selidik ini lagi. Anda
-                    boleh menguji borang sekarang.
-                  </p>
+              <!-- SURVEY EDITOR -->
+              <div id="builderEditorInner">
+                <div class="editor-head">
+                  <div>
+                    <p id="editorHeadCode" class="card-kicker"></p>
+                    <h3 id="editorHeadTitle" class="editor-title"></h3>
+                    <p
+                      id="saveStatus"
+                      class="save-status"
+                      aria-live="polite"
+                    >
+                      Disimpan secara automatik.
+                    </p>
+                  </div>
+                  <div class="editor-head-actions">
+                    <button
+                      type="button"
+                      id="saveSurveyBtn"
+                      class="btn btn-primary"
+                    >
+                      Simpan
+                    </button>
+                    <button
+                      type="button"
+                      id="previewSurveyBtn"
+                      class="btn btn-secondary"
+                    >
+                      Pratonton &amp; Uji
+                    </button>
+                    <button
+                      type="button"
+                      id="exportOneBtn"
+                      class="btn btn-secondary"
+                    >
+                      Eksport JSON
+                    </button>
+                    <button
+                      type="button"
+                      id="deleteSurveyBtn"
+                      class="btn btn-ghost-danger"
+                    >
+                      Padam
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="tab-bar"
+                  role="tablist"
+                  aria-label="Bahagian pembina"
+                >
                   <button
                     type="button"
-                    id="testFromResponsesBtn"
-                    class="btn btn-primary"
+                    id="tabQuestions"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panelQuestions"
+                    tabindex="0"
                   >
-                    Uji Kaji Selidik Ini
+                    Tetapan &amp; Soalan
                   </button>
+                  <button
+                    type="button"
+                    id="tabScoring"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panelScoring"
+                    tabindex="-1"
+                  >
+                    Pemarkahan
+                  </button>
+                  <button
+                    type="button"
+                    id="tabResponses"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panelResponses"
+                    tabindex="-1"
+                  >
+                    Rekod Jawapan (<span id="tabResponseCount">0</span>)
+                  </button>
+                </div>
+
+                <!-- TAB PANEL 1: SETTINGS & QUESTIONS -->
+                <div
+                  id="panelQuestions"
+                  class="tab-panel"
+                  role="tabpanel"
+                  aria-labelledby="tabQuestions"
+                >
+                  <div class="editor-card">
+                    <h4 class="card-subtitle">Tetapan Kaji Selidik</h4>
+                    <div class="settings-grid">
+                      <div class="field-group">
+                        <label for="settingTitle">Tajuk Kaji Selidik</label>
+                        <input
+                          id="settingTitle"
+                          type="text"
+                          placeholder="Contoh: Kaji Selidik HOPE 1"
+                        />
+                      </div>
+                      <div class="field-group">
+                        <label for="settingCode">Kod Ringkas</label>
+                        <input
+                          id="settingCode"
+                          type="text"
+                          maxlength="24"
+                          placeholder="Contoh: HOPE 1"
+                        />
+                      </div>
+                      <div class="field-group">
+                        <label for="settingProgram">Program Induk</label>
+                        <select id="settingProgram"></select>
+                      </div>
+                      <div class="field-group">
+                        <label for="settingStatus">Status Paparan</label>
+                        <select id="settingStatus">
+                          <option value="active">Aktif</option>
+                          <option value="coming_soon">Akan Datang</option>
+                          <option value="draft">Draf</option>
+                        </select>
+                      </div>
+                      <div class="field-group field-span-full">
+                        <label for="settingDescription">Penerangan Ringkas</label>
+                        <textarea
+                          id="settingDescription"
+                          rows="2"
+                          placeholder="Terangkan tujuan kaji selidik ini kepada responden."
+                        ></textarea>
+                      </div>
+                    </div>
+                    <div class="settings-checks">
+                      <label class="checkbox-row" for="settingCollectInfo">
+                        <input id="settingCollectInfo" type="checkbox" />
+                        <span>Kumpul maklumat responden (nama, email, telefon)</span>
+                      </label>
+                      <label class="checkbox-row" for="settingScoringEnabled">
+                        <input id="settingScoringEnabled" type="checkbox" />
+                        <span>Aktifkan pemarkahan (kira jumlah skor &amp; julat)</span>
+                      </label>
+                      <label class="checkbox-row" for="settingStarterTemplate">
+                        <input id="settingStarterTemplate" type="checkbox" />
+                        <span>Tanda sebagai templat permulaan</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="questions-header">
+                    <h4 class="card-subtitle">
+                      Senarai Soalan (<span id="builderQuestionCount">0</span>)
+                    </h4>
+                  </div>
+
+                  <div
+                    id="builderQuestionsList"
+                    class="builder-questions"
+                  ></div>
+
+                  <div
+                    id="builderQuestionsEmpty"
+                    class="empty-state compact hidden"
+                  >
+                    <p>
+                      Belum ada soalan. Pilih jenis soalan di bawah untuk
+                      mula.
+                    </p>
+                  </div>
+
+                  <div
+                    class="add-question-bar"
+                    aria-label="Tambah soalan baharu"
+                  >
+                    <p class="add-bar-label">Tambah soalan</p>
+                    <div class="add-btn-group">
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-add-q"
+                        data-add-type="likert"
+                      >
+                        Skala Likert
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-add-q"
+                        data-add-type="single_choice"
+                      >
+                        Pilihan Tunggal
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-add-q"
+                        data-add-type="multiple_choice"
+                      >
+                        Pelbagai Pilihan
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-add-q"
+                        data-add-type="short_text"
+                      >
+                        Teks Pendek
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-add-q"
+                        data-add-type="long_text"
+                      >
+                        Teks Panjang
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB PANEL 2: SCORING -->
+                <div
+                  id="panelScoring"
+                  class="tab-panel hidden"
+                  role="tabpanel"
+                  aria-labelledby="tabScoring"
+                >
+                  <div id="scoringDisabledState" class="empty-state hidden">
+                    <h4>Pemarkahan tidak diaktifkan</h4>
+                    <p>
+                      Aktifkan pemarkahan jika anda mahu sistem mengira jumlah
+                      skor dan memadankan julat kategori secara automatik.
+                    </p>
+                    <button
+                      type="button"
+                      id="enableScoringNowBtn"
+                      class="btn btn-primary"
+                    >
+                      Aktifkan Pemarkahan
+                    </button>
+                  </div>
+
+                  <div id="scoringEnabledContent">
+                    <div class="editor-card bounds-card">
+                      <h4 class="card-subtitle">
+                        Ringkasan Julat Skor Semasa
+                      </h4>
+                      <p id="scoringBoundsSummary" class="bounds-summary"></p>
+                      <p class="bounds-note">
+                        Skor dikira daripada soalan Skala Likert, Pilihan
+                        Tunggal, dan Pelbagai Pilihan sahaja.
+                      </p>
+                    </div>
+
+                    <div
+                      id="scoringWarningBanner"
+                      class="notice-banner notice-warm hidden"
+                      role="alert"
+                    ></div>
+
+                    <div class="questions-header">
+                      <h4 class="card-subtitle">
+                        Julat Kategori &amp; Tafsiran
+                      </h4>
+                      <button
+                        type="button"
+                        id="addScoreBandBtn"
+                        class="btn btn-secondary"
+                      >
+                        + Tambah Julat Skor
+                      </button>
+                    </div>
+
+                    <div id="scoreBandsList" class="bands-list"></div>
+
+                    <div
+                      id="scoreBandsEmpty"
+                      class="empty-state compact hidden"
+                    >
+                      <p>
+                        Belum ada julat skor. Tambah julat untuk memaparkan
+                        tahap kategori selepas borang dihantar.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB PANEL 3: RESPONSES -->
+                <div
+                  id="panelResponses"
+                  class="tab-panel hidden"
+                  role="tabpanel"
+                  aria-labelledby="tabResponses"
+                >
+                  <div class="responses-toolbar">
+                    <p
+                      id="responsesSummaryText"
+                      class="responses-summary"
+                    ></p>
+                    <div class="responses-actions">
+                      <button
+                        type="button"
+                        id="exportRespCsvBtn"
+                        class="btn btn-secondary"
+                      >
+                        Eksport CSV
+                      </button>
+                      <button
+                        type="button"
+                        id="exportRespJsonBtn"
+                        class="btn btn-secondary"
+                      >
+                        Eksport JSON
+                      </button>
+                      <button
+                        type="button"
+                        id="clearRespBtn"
+                        class="btn btn-ghost-danger"
+                      >
+                        Padam Jawapan
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="responsesList" class="responses-list"></div>
+
+                  <div
+                    id="responsesEmpty"
+                    class="empty-state compact hidden"
+                  >
+                    <h4>Belum ada rekod jawapan</h4>
+                    <p>
+                      Tiada responden telah menghantar kaji selidik ini lagi.
+                      Anda boleh menguji borang sekarang.
+                    </p>
+                    <button
+                      type="button"
+                      id="testFromResponsesBtn"
+                      class="btn btn-primary"
+                    >
+                      Uji Kaji Selidik Ini
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -616,7 +751,9 @@
               Kembali ke Mod Pembina
             </button>
             <div class="progress-block" aria-live="polite">
-              <span id="takerProgressText" class="progress-text">0 / 0 dijawab</span>
+              <span id="takerProgressText" class="progress-text">
+                0 / 0 dijawab
+              </span>
               <div
                 class="progress-track"
                 role="progressbar"
@@ -692,8 +829,7 @@
                   required
                 />
                 <span id="respConsentText">
-                  Saya bersetuju maklumat dan jawapan ini direkodkan secara
-                  setempat dalam pelayar ini.
+                  Saya bersetuju maklumat dan jawapan ini akan direkodkan.
                 </span>
               </label>
               <span class="field-error hidden" id="errRespConsent"></span>
@@ -754,7 +890,7 @@
           </div>
         </div>
         <p id="resultSavedNote" class="result-note">
-          Jawapan telah disimpan secara setempat dalam pelayar ini.
+          Jawapan anda telah disimpan!
         </p>
         <details class="result-details">
           <summary>Lihat ringkasan jawapan anda</summary>
