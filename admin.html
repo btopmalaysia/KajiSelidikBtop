@@ -20,7 +20,7 @@
             alt="Logo BTOP Wellness"
             fetchpriority="high"
           />
-          <span class="brand-title">Mod Pembina LPPKN</span>
+          <span class="brand-title">Btop Wellness</span>
         </button>
 
         <nav class="top-nav admin-top-actions" aria-label="Navigasi pentadbir">
@@ -194,6 +194,13 @@
                 </div>
 
                 <div class="admin-stage-actions">
+                  <button
+                    type="button"
+                    id="openQuickGenBtn"
+                    class="admin-quiet-btn"
+                  >
+                    Tampal &amp; Jana
+                  </button>
                   <button
                     type="button"
                     id="adminEditActiveProgBtn"
@@ -406,6 +413,13 @@
                   <div class="editor-head-actions">
                     <button
                       type="button"
+                      id="switchToEditSurveyBtn"
+                      class="btn btn-secondary hidden"
+                    >
+                      Edit Soalan
+                    </button>
+                    <button
+                      type="button"
                       id="saveSurveyBtn"
                       class="btn btn-primary"
                     >
@@ -436,9 +450,10 @@
                 </div>
 
                 <div
+                  id="builderTabBar"
                   class="tab-bar"
                   role="tablist"
-                  aria-label="Bahagian pembina"
+                  aria-label="Bahagian paparan kaji selidik"
                 >
                   <button
                     type="button"
@@ -453,17 +468,6 @@
                   </button>
                   <button
                     type="button"
-                    id="tabScoring"
-                    class="tab-btn"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="panelScoring"
-                    tabindex="-1"
-                  >
-                    Pemarkahan
-                  </button>
-                  <button
-                    type="button"
                     id="tabResponses"
                     class="tab-btn"
                     role="tab"
@@ -472,6 +476,17 @@
                     tabindex="-1"
                   >
                     Rekod Jawapan (<span id="tabResponseCount">0</span>)
+                  </button>
+                  <button
+                    type="button"
+                    id="tabScoring"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panelScoring"
+                    tabindex="-1"
+                  >
+                    Pemarkahan &amp; Julat Skor
                   </button>
                 </div>
 
@@ -637,6 +652,19 @@
                         Skor dikira daripada soalan Skala Likert, Pilihan
                         Tunggal, dan Pelbagai Pilihan sahaja.
                       </p>
+                    </div>
+
+                    <div
+                      id="scoringSubscalesCard"
+                      class="editor-card hidden"
+                    >
+                      <h4 class="card-subtitle">
+                        Pecahan Komponen / Subskala
+                      </h4>
+                      <div
+                        id="scoringSubscalesList"
+                        class="subscale-summary-list"
+                      ></div>
                     </div>
 
                     <div
@@ -873,7 +901,7 @@
       aria-modal="true"
       aria-labelledby="resultModalTitle"
     >
-      <div class="modal-card">
+      <div class="modal-card modal-card-result">
         <div class="modal-header">
           <p id="resultModalCode" class="card-kicker"></p>
           <h2 id="resultModalTitle" class="modal-title">Jawapan direkodkan</h2>
@@ -888,6 +916,7 @@
             <span id="resultBandLabel" class="result-band-badge"></span>
             <p id="resultBandText" class="result-band-text"></p>
           </div>
+          <div id="resultSubscalesPanel" class="result-subscales hidden"></div>
         </div>
         <p id="resultSavedNote" class="result-note">
           Jawapan anda telah disimpan!
@@ -945,6 +974,121 @@
             OK
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- QUICK PASTE & GENERATE SURVEY MODAL -->
+    <div
+      id="quickGenModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quickGenModalTitle"
+    >
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <p class="card-kicker">Penjana Pantas</p>
+          <h2 id="quickGenModalTitle" class="modal-title">
+            Tampal &amp; Jana Kaji Selidik
+          </h2>
+          <p class="confirm-message">
+            Tampal kod Google Apps Script (<code>FormApp.create</code>), senarai
+            soalan (seperti MHLQ, MHLS atau DASS), atau JSON untuk menjana
+            borang lengkap bersama skor songsang dan komponen secara automatik.
+          </p>
+        </div>
+
+        <form id="quickGenForm" class="gate-form" novalidate>
+          <div class="qgen-grid">
+            <div class="field-group">
+              <label for="qgenProgram">Program Sasaran</label>
+              <select id="qgenProgram"></select>
+            </div>
+            <div class="field-group">
+              <label for="qgenScale">Skala Lalai</label>
+              <select id="qgenScale">
+                <option value="agree5">Likert 1-5 (Setuju)</option>
+                <option value="freq4">Likert 0-3 (Kekerapan)</option>
+                <option value="stress5">Likert 0-4 (Tekanan)</option>
+                <option value="short_text">Teks Pendek</option>
+                <option value="long_text">Teks Panjang</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="qgenTitle">Tajuk Kaji Selidik</label>
+              <input
+                id="qgenTitle"
+                type="text"
+                placeholder="Dikesan automatik daripada teks atau taip di sini"
+              />
+            </div>
+            <div class="field-group">
+              <label for="qgenCode">Kod Ringkas</label>
+              <input
+                id="qgenCode"
+                type="text"
+                maxlength="24"
+                placeholder="Contoh: MHLq-SVa"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="qgen-label-row">
+              <label for="qgenInput">Tampal Kod Apps Script, Teks Soalan, atau JSON</label>
+              <button
+                type="button"
+                id="qgenSampleBtn"
+                class="admin-quiet-btn qgen-sample-btn"
+              >
+                Isi Contoh Format
+              </button>
+            </div>
+            <textarea
+              id="qgenInput"
+              rows="9"
+              placeholder="Tampal kod FormApp.create(...) Google Apps Script, teks soalan biasa (MHLQ / MHLS / DASS), atau JSON terus di sini."
+            ></textarea>
+          </div>
+
+          <div class="qgen-options-row">
+            <label class="checkbox-row" for="qgenScoring">
+              <input id="qgenScoring" type="checkbox" checked />
+              <span>Aktifkan pemarkahan automatik</span>
+            </label>
+            <div class="field-group qgen-status-field">
+              <label for="qgenStatus" class="sr-only">Status paparan</label>
+              <select id="qgenStatus" aria-label="Status paparan">
+                <option value="active">Status: Aktif</option>
+                <option value="draft">Status: Draf</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="qgenPreviewBox" class="qgen-preview hidden" aria-live="polite">
+            <p id="qgenPreviewSummary" class="qgen-preview-summary"></p>
+            <ul id="qgenPreviewList" class="qgen-preview-list"></ul>
+          </div>
+
+          <span
+            id="qgenError"
+            class="field-error hidden"
+            role="alert"
+          ></span>
+
+          <div class="modal-actions">
+            <button type="submit" id="qgenSubmitBtn" class="btn btn-primary">
+              Jana Kaji Selidik
+            </button>
+            <button
+              type="button"
+              id="qgenCancelBtn"
+              class="btn btn-secondary"
+            >
+              Batal
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 

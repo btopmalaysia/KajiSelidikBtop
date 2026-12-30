@@ -1,327 +1,225 @@
 <!doctype html>
 <html lang="ms">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portal Kaji Selidik LPPKN</title>
-    <link rel="stylesheet" href="assets/css/lppkn.css" />
-    <script src="assets/js/lppkn.js" defer></script>
-  </head>
-  <body data-page="portal">
-    <a class="skip-link" href="#mainContent">Langkau ke kandungan utama</a>
 
-    <header class="top-bar">
-      <div class="top-bar-inner">
-        <button type="button" id="brandHomeBtn" class="top-brand-btn">
-          <img
-            src="assets/img/logo.png"
-            width="34"
-            height="34"
-            alt="Logo BTOP Wellness"
-            fetchpriority="high"
-          />
-          <span class="brand-title">Kaji Selidik Portal</span>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Kaji Selidik LPPKN</title>
+  <link rel="stylesheet" href="assets/css/lppkn.css" />
+  <script src="assets/js/lppkn.js" defer></script>
+</head>
+
+<body data-page="portal">
+  <a class="skip-link" href="#mainContent">Langkau ke kandungan utama</a>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <button type="button" id="brandHomeBtn" class="top-brand-btn">
+        <img src="assets/img/logo.png" width="34" height="34" alt="Logo BTOP Wellness" fetchpriority="high" />
+        <span class="brand-title">Portal Kaji Selidik</span>
+      </button>
+
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <button type="button" id="modePortalBtn" class="btn btn-ghost">
+          Pilih Program
         </button>
+      </nav>
+    </div>
+  </header>
 
-        <nav class="top-nav" aria-label="Navigasi utama">
-          <button type="button" id="modePortalBtn" class="btn btn-ghost">
-            Pilih Program
-          </button>
-        </nav>
-      </div>
-    </header>
+  <main id="mainContent" class="page-shell">
+    <div id="globalAlert" class="global-alert hidden" role="status" aria-live="polite"></div>
 
-    <main id="mainContent" class="page-shell">
-      <div
-        id="globalAlert"
-        class="global-alert hidden"
-        role="status"
-        aria-live="polite"
-      ></div>
-
-      <!-- VIEW 0: PROGRAM CHOOSER LANDING SCREEN -->
-      <section
-        id="chooseView"
-        class="view-section"
-        aria-labelledby="chooseTitle"
-      >
-        <div class="chooser-shell">
-          <div class="chooser-head">
-            <h1 id="chooseTitle">Pilih Program Kaji Selidik</h1>
-            <p class="page-lead">
-              Pilih program yang ingin anda akses untuk melihat kaji selidik di
-              dalamnya.
-            </p>
-          </div>
-
-          <div
-            id="chooserGrid"
-            class="chooser-grid"
-            aria-live="polite"
-          ></div>
-
-          <div id="chooserEmpty" class="empty-state hidden">
-            <h2>Tiada program buat masa ini</h2>
-            <p>
-              Tiada program dibuka buat masa ini. Sila semak semula kemudian.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW A: PORTAL RESPONDEN (SOFT LIGHT KANBAN BOARD) -->
-      <section
-        id="portalView"
-        class="view-section hidden"
-        aria-labelledby="portalTitle"
-      >
-        <div class="portal-back-row">
-          <button
-            type="button"
-            id="changeProgramBtn"
-            class="btn btn-ghost"
-          >
-            Tukar Program
-          </button>
-        </div>
-
-        <div class="portal-header">
-          <div class="portal-header-copy">
-            <h2 id="portalTitle" class="portal-sub-heading">Portal Kaji Selidik LPPKN</h2>
-            <p class="page-lead">
-              Pilih kad kaji selidik daripada lajur program untuk mula menjawab.
-            </p>
-            <p class="status-inline" aria-live="polite">
-              <span id="portalCountLabel">Memuatkan...</span>
-              <span class="dot-sep" aria-hidden="true">/</span>
-              <span id="portalTotalSurveysLabel"></span>
-            </p>
-          </div>
-
-          <div class="board-search-wrap">
-            <label for="portalBoardSearch" class="sr-only">Cari kaji selidik</label>
-            <input
-              id="portalBoardSearch"
-              type="search"
-              class="search-input"
-              placeholder="Cari tajuk atau kod..."
-            />
-            <button
-              type="button"
-              id="clearPortalSearchBtn"
-              class="btn btn-ghost btn-sm hidden"
-            >
-              Kosongkan
-            </button>
-          </div>
-        </div>
-
-        <div
-          id="portalFilterBar"
-          class="filter-bar"
-          role="group"
-          aria-label="Tapis mengikut program"
-        ></div>
-
-        <div class="kanban-scroll">
-          <div
-            id="portalGrid"
-            class="kanban-board"
-            aria-live="polite"
-          ></div>
-        </div>
-
-        <div id="portalSearchEmpty" class="empty-state hidden">
-          <h2>Tiada kaji selidik sepadan</h2>
-          <p>
-            Tiada kad yang sepadan dengan carian anda. Cuba kata kunci lain atau
-            kosongkan carian.
+    <!-- VIEW 0: PROGRAM CHOOSER LANDING SCREEN -->
+    <section id="chooseView" class="view-section" aria-labelledby="chooseTitle">
+      <div class="chooser-shell">
+        <div class="chooser-head">
+          <h1 id="chooseTitle">Pilih Program Kaji Selidik</h1>
+          <p class="page-lead">
+            Pilih program yang ingin anda akses untuk melihat kaji selidik di
+            dalamnya.
           </p>
-          <button
-            type="button"
-            id="resetPortalSearchBtn"
-            class="btn btn-secondary"
-          >
-            Kosongkan Carian
-          </button>
         </div>
 
-        <div id="portalEmpty" class="empty-state hidden">
+        <div id="chooserGrid" class="chooser-grid" aria-live="polite"></div>
+
+        <div id="chooserEmpty" class="empty-state hidden">
           <h2>Tiada program buat masa ini</h2>
           <p>
             Tiada program dibuka buat masa ini. Sila semak semula kemudian.
           </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- VIEW B: SURVEY TAKER -->
-      <section
-        id="takerView"
-        class="view-section hidden"
-        aria-labelledby="takerTitle"
-      >
-        <div class="taker-shell">
-          <div class="taker-topbar">
-            <button
-              type="button"
-              id="backToPortalBtn"
-              class="btn btn-ghost"
-            >
-              Kembali ke Papan Kanban
-            </button>
-            <div class="progress-block" aria-live="polite">
-              <span id="takerProgressText" class="progress-text">0 / 0 dijawab</span>
-              <div
-                class="progress-track"
-                role="progressbar"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
-                id="takerProgressTrack"
-              >
-                <span id="takerProgressBar" class="progress-fill"></span>
-              </div>
-            </div>
-          </div>
+    <!-- VIEW A: PORTAL RESPONDEN (SOFT LIGHT KANBAN BOARD) -->
+    <section id="portalView" class="view-section hidden" aria-labelledby="portalTitle">
+      <div class="portal-back-row">
+        <button type="button" id="changeProgramBtn" class="btn btn-ghost">
+          Tukar Program
+        </button>
+      </div>
 
-          <div class="taker-header-card">
-            <p id="takerCode" class="card-kicker"></p>
-            <h2 id="takerTitle" class="taker-title"></h2>
-            <p id="takerDescription" class="taker-desc"></p>
-            <div
-              id="takerStarterNotice"
-              class="notice-banner notice-warm hidden"
-            >
-              <strong>Templat permulaan:</strong> Soalan ini ialah contoh boleh
-              ubah suai. Gantikan dengan soalan rasmi melalui Mod Pembina.
-            </div>
-          </div>
-
-          <form id="takerForm" class="taker-form" novalidate>
-            <fieldset id="takerRespondentBlock" class="form-card">
-              <legend class="fieldset-legend">Maklumat Responden</legend>
-              <div class="field-grid-respondent">
-                <div class="field-group">
-                  <label for="respName">Nama pendek atau penuh *</label>
-                  <input
-                    id="respName"
-                    name="respName"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="Nama penuh anda"
-                    required
-                  />
-                  <span class="field-error hidden" id="errRespName"></span>
-                </div>
-                <div class="field-group">
-                  <label for="respEmail">Email *</label>
-                  <input
-                    id="respEmail"
-                    name="respEmail"
-                    type="email"
-                    autocomplete="email"
-                    placeholder="nama@contoh.my"
-                    required
-                  />
-                  <span class="field-error hidden" id="errRespEmail"></span>
-                </div>
-                <div class="field-group">
-                  <label for="respPhone">Nombor telefon *</label>
-                  <input
-                    id="respPhone"
-                    name="respPhone"
-                    type="tel"
-                    autocomplete="tel"
-                    placeholder="012-3456789"
-                    required
-                  />
-                  <span class="field-error hidden" id="errRespPhone"></span>
-                </div>
-              </div>
-              <label class="checkbox-row" for="respConsent">
-                <input
-                  id="respConsent"
-                  name="respConsent"
-                  type="checkbox"
-                  required
-                />
-                <span id="respConsentText">
-                  Saya bersetuju maklumat dan jawapan ini akan direkodkan.
-                </span>
-              </label>
-              <span class="field-error hidden" id="errRespConsent"></span>
-            </fieldset>
-
-            <div id="takerQuestions" class="taker-questions"></div>
-
-            <div
-              id="takerErrorSummary"
-              class="notice-banner notice-error hidden"
-              role="alert"
-              aria-live="assertive"
-            ></div>
-
-            <div class="taker-actions">
-              <button
-                type="submit"
-                id="takerSubmitBtn"
-                class="btn btn-primary"
-              >
-                Hantar Jawapan
-              </button>
-              <button
-                type="button"
-                id="takerResetBtn"
-                class="btn btn-secondary"
-              >
-                Reset Borang
-              </button>
-            </div>
-          </form>
+      <div class="portal-header">
+        <div class="portal-header-copy">
+          <h2 id="portalTitle" class="portal-sub-heading">Portal Kaji Selidik LPPKN</h2>
+          <p class="page-lead">
+            Pilih kad kaji selidik daripada lajur program untuk mula menjawab.
+          </p>
+          <p class="status-inline" aria-live="polite">
+            <span id="portalCountLabel">Memuatkan...</span>
+            <span class="dot-sep" aria-hidden="true">/</span>
+            <span id="portalTotalSurveysLabel"></span>
+          </p>
         </div>
-      </section>
-    </main>
 
-    <!-- RESULT MODAL -->
-    <div
-      id="resultModal"
-      class="modal-backdrop hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="resultModalTitle"
-    >
-      <div class="modal-card">
-        <div class="modal-header">
-          <p id="resultModalCode" class="card-kicker"></p>
-          <h2 id="resultModalTitle" class="modal-title">Jawapan direkodkan</h2>
-        </div>
-        <div id="resultScorePanel" class="result-score-box hidden">
-          <div class="result-score-main">
-            <span class="result-score-label">Jumlah Skor</span>
-            <strong id="resultTotalScore" class="result-score-value">0</strong>
-            <span id="resultScoreRange" class="result-score-max"></span>
-          </div>
-          <div class="result-band-info">
-            <span id="resultBandLabel" class="result-band-badge"></span>
-            <p id="resultBandText" class="result-band-text"></p>
-          </div>
-        </div>
-        <p id="resultSavedNote" class="result-note">
-          Jawapan anda telah disimpan!
-        </p>
-        <details class="result-details">
-          <summary>Lihat ringkasan jawapan anda</summary>
-          <div id="resultAnswerList" class="result-answer-list"></div>
-        </details>
-        <div class="modal-actions">
-          <button type="button" id="resultBackBtn" class="btn btn-primary">
-            Kembali ke Papan Kanban
-          </button>
-          <button type="button" id="resultRefillBtn" class="btn btn-secondary">
-            Isi Semula
+        <div class="board-search-wrap">
+          <label for="portalBoardSearch" class="sr-only">Cari kaji selidik</label>
+          <input id="portalBoardSearch" type="search" class="search-input" placeholder="Cari tajuk atau kod..." />
+          <button type="button" id="clearPortalSearchBtn" class="btn btn-ghost btn-sm hidden">
+            Kosongkan
           </button>
         </div>
       </div>
+
+      <div id="portalFilterBar" class="filter-bar" role="group" aria-label="Tapis mengikut program"></div>
+
+      <div class="kanban-scroll">
+        <div id="portalGrid" class="kanban-board" aria-live="polite"></div>
+      </div>
+
+      <div id="portalSearchEmpty" class="empty-state hidden">
+        <h2>Tiada kaji selidik sepadan</h2>
+        <p>
+          Tiada kad yang sepadan dengan carian anda. Cuba kata kunci lain atau
+          kosongkan carian.
+        </p>
+        <button type="button" id="resetPortalSearchBtn" class="btn btn-secondary">
+          Kosongkan Carian
+        </button>
+      </div>
+
+      <div id="portalEmpty" class="empty-state hidden">
+        <h2>Tiada program buat masa ini</h2>
+        <p>
+          Tiada program dibuka buat masa ini. Sila semak semula kemudian.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW B: SURVEY TAKER -->
+    <section id="takerView" class="view-section hidden" aria-labelledby="takerTitle">
+      <div class="taker-shell">
+        <div class="taker-topbar">
+          <button type="button" id="backToPortalBtn" class="btn btn-ghost">
+            Kembali ke Papan Kanban
+          </button>
+          <div class="progress-block" aria-live="polite">
+            <span id="takerProgressText" class="progress-text">0 / 0 dijawab</span>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+              id="takerProgressTrack">
+              <span id="takerProgressBar" class="progress-fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="taker-header-card">
+          <p id="takerCode" class="card-kicker"></p>
+          <h2 id="takerTitle" class="taker-title"></h2>
+          <p id="takerDescription" class="taker-desc"></p>
+          <div id="takerStarterNotice" class="notice-banner notice-warm hidden">
+            <strong>Templat permulaan:</strong> Soalan ini ialah contoh boleh
+            ubah suai. Gantikan dengan soalan rasmi melalui Mod Pembina.
+          </div>
+        </div>
+
+        <form id="takerForm" class="taker-form" novalidate>
+          <fieldset id="takerRespondentBlock" class="form-card">
+            <legend class="fieldset-legend">Maklumat Responden</legend>
+            <div class="field-grid-respondent">
+              <div class="field-group">
+                <label for="respName">Nama pendek atau penuh *</label>
+                <input id="respName" name="respName" type="text" autocomplete="name" placeholder="Nama penuh anda"
+                  required />
+                <span class="field-error hidden" id="errRespName"></span>
+              </div>
+              <div class="field-group">
+                <label for="respEmail">Email *</label>
+                <input id="respEmail" name="respEmail" type="email" autocomplete="email" placeholder="nama@contoh.my"
+                  required />
+                <span class="field-error hidden" id="errRespEmail"></span>
+              </div>
+              <div class="field-group">
+                <label for="respPhone">Nombor telefon *</label>
+                <input id="respPhone" name="respPhone" type="tel" autocomplete="tel" placeholder="012-3456789"
+                  required />
+                <span class="field-error hidden" id="errRespPhone"></span>
+              </div>
+            </div>
+            <label class="checkbox-row" for="respConsent">
+              <input id="respConsent" name="respConsent" type="checkbox" required />
+              <span id="respConsentText">
+                Saya bersetuju maklumat dan jawapan ini akan direkodkan.
+              </span>
+            </label>
+            <span class="field-error hidden" id="errRespConsent"></span>
+          </fieldset>
+
+          <div id="takerQuestions" class="taker-questions"></div>
+
+          <div id="takerErrorSummary" class="notice-banner notice-error hidden" role="alert" aria-live="assertive">
+          </div>
+
+          <div class="taker-actions">
+            <button type="submit" id="takerSubmitBtn" class="btn btn-primary">
+              Hantar Jawapan
+            </button>
+            <button type="button" id="takerResetBtn" class="btn btn-secondary">
+              Reset Borang
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- RESULT MODAL -->
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="resultModalTitle">
+    <div class="modal-card modal-card-result">
+      <div class="modal-header">
+        <p id="resultModalCode" class="card-kicker"></p>
+        <h2 id="resultModalTitle" class="modal-title">Jawapan direkodkan</h2>
+      </div>
+      <div id="resultScorePanel" class="result-score-box hidden">
+        <div class="result-score-main">
+          <span class="result-score-label">Jumlah Skor</span>
+          <strong id="resultTotalScore" class="result-score-value">0</strong>
+          <span id="resultScoreRange" class="result-score-max"></span>
+        </div>
+        <div class="result-band-info">
+          <span id="resultBandLabel" class="result-band-badge"></span>
+          <p id="resultBandText" class="result-band-text"></p>
+        </div>
+        <div id="resultSubscalesPanel" class="result-subscales hidden"></div>
+      </div>
+      <p id="resultSavedNote" class="result-note">
+        Jawapan anda telah disimpan!
+      </p>
+      <details class="result-details">
+        <summary>Lihat ringkasan jawapan anda</summary>
+        <div id="resultAnswerList" class="result-answer-list"></div>
+      </details>
+      <div class="modal-actions">
+        <button type="button" id="resultBackBtn" class="btn btn-primary">
+          Kembali ke Papan Kanban
+        </button>
+        <button type="button" id="resultRefillBtn" class="btn btn-secondary">
+          Isi Semula
+        </button>
+      </div>
     </div>
-  </body>
+  </div>
+</body>
+
 </html>

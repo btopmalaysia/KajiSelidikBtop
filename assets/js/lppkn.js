@@ -83,6 +83,34 @@
         { label: "Sangat Kerap", value: 4 },
       ],
     },
+    likely4: {
+      label: "1-4 Kemungkinan",
+      options: [
+        { label: "Sangat tidak mungkin", value: 1 },
+        { label: "Tidak mungkin", value: 2 },
+        { label: "Mungkin", value: 3 },
+        { label: "Sangat mungkin", value: 4 },
+      ],
+    },
+    helpful4: {
+      label: "1-4 Membantu",
+      options: [
+        { label: "Sangat tidak membantu", value: 1 },
+        { label: "Tidak membantu", value: 2 },
+        { label: "Membantu", value: 3 },
+        { label: "Sangat membantu", value: 4 },
+      ],
+    },
+    willing5: {
+      label: "1-5 Kesanggupan",
+      options: [
+        { label: "Sangat tidak sanggup", value: 1 },
+        { label: "Tidak sanggup", value: 2 },
+        { label: "Tidak pasti", value: 3 },
+        { label: "Sanggup", value: 4 },
+        { label: "Sangat sanggup", value: 5 },
+      ],
+    },
   };
 
   const state = {
@@ -102,6 +130,7 @@
     builderBoardSearchQuery: "",
     draggedSurveyId: null,
     takerReturnView: "portal", // portal | builder
+    surveyEditorScope: "edit", // edit (questions only) | view (responses + scoring)
     builderTab: "questions", // questions | scoring | responses
     confirmCallback: null,
     lastFocusedElement: null,
@@ -185,6 +214,7 @@
       "adminStageTitle",
       "adminStageStatusPill",
       "adminStageDesc",
+      "openQuickGenBtn",
       "adminEditActiveProgBtn",
       "adminStatusFilterBar",
       "syncCloudBtn",
@@ -218,10 +248,12 @@
       "editorHeadCode",
       "editorHeadTitle",
       "saveStatus",
+      "switchToEditSurveyBtn",
       "saveSurveyBtn",
       "previewSurveyBtn",
       "exportOneBtn",
       "deleteSurveyBtn",
+      "builderTabBar",
       "tabQuestions",
       "tabScoring",
       "tabResponses",
@@ -244,6 +276,8 @@
       "enableScoringNowBtn",
       "scoringEnabledContent",
       "scoringBoundsSummary",
+      "scoringSubscalesCard",
+      "scoringSubscalesList",
       "scoringWarningBanner",
       "addScoreBandBtn",
       "scoreBandsList",
@@ -263,6 +297,7 @@
       "resultScoreRange",
       "resultBandLabel",
       "resultBandText",
+      "resultSubscalesPanel",
       "resultSavedNote",
       "resultAnswerList",
       "resultBackBtn",
@@ -275,6 +310,22 @@
       "saveModal",
       "saveModalMessage",
       "saveModalOkBtn",
+      "quickGenModal",
+      "quickGenForm",
+      "qgenProgram",
+      "qgenScale",
+      "qgenTitle",
+      "qgenCode",
+      "qgenInput",
+      "qgenSampleBtn",
+      "qgenScoring",
+      "qgenStatus",
+      "qgenPreviewBox",
+      "qgenPreviewSummary",
+      "qgenPreviewList",
+      "qgenError",
+      "qgenSubmitBtn",
+      "qgenCancelBtn",
     ];
     ids.forEach((id) => {
       dom[id] = document.getElementById(id);
@@ -322,84 +373,104 @@
 
   function buildMhlqQuestions() {
     const items = [
+      // 1. Self-Help Strategies (Item 1 - 4 | Julat Skor: 4 - 20)
       {
-        id: "mhlq_q1",
+        id: "mhlq_prs_q1",
+        component: "Self-Help Strategies",
         text: "Senaman fizikal menyumbang kepada kesihatan mental yang baik.",
         reverseScored: false,
       },
       {
-        id: "mhlq_q2",
-        text: "Kecelaruan mental tidak menjejaskan tingkah laku seseorang.",
-        reverseScored: true,
-      },
-      {
-        id: "mhlq_q3",
-        text: "Tidur yang mencukupi dan berkualiti menyumbang kepada kesihatan mental yang baik.",
+        id: "mhlq_prs_q2",
+        component: "Self-Help Strategies",
+        text: "Tidur yang mencukupi menyumbang kepada kesihatan yang baik.",
         reverseScored: false,
       },
       {
-        id: "mhlq_q4",
-        text: "Jika saya mengalami masalah kesihatan mental, saya akan mendapatkan bantuan daripada ahli psikologi.",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q5",
-        text: "Kecelaruan mental tidak menjejaskan perasaan atau emosi seseorang.",
-        reverseScored: true,
-      },
-      {
-        id: "mhlq_q6",
-        text: "Hanya golongan dewasa sahaja yang boleh mengalami masalah kesihatan mental.",
-        reverseScored: true,
-      },
-      {
-        id: "mhlq_q7",
-        text: "Seseorang yang mengalami kemurungan berasa sangat sedih dan tertekan.",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q8",
-        text: "Jika orang yang rapat dengan saya mengalami kecelaruan mental, saya akan menggalakkannya mendapatkan bantuan pakar psikiatri.",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q9",
-        text: "Melakukan aktiviti yang menyeronokkan menyumbang kepada kesihatan mental yang baik.",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q10",
-        text: "Individu yang menghidap skizofrenia biasanya mengalami delusi (contohnya, mempercayai diri sentiasa diekori atau diperhatikan).",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q11",
-        text: "Seseorang yang mengalami kecelaruan kebimbangan (anxiety) boleh menjadi panik dalam situasi yang ditakutinya.",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q12",
-        text: "Perubahan pada fungsi otak boleh menyumbang kepada berlakunya kecelaruan mental.",
-        reverseScored: false,
-      },
-      {
-        id: "mhlq_q13",
+        id: "mhlq_prs_q3",
+        component: "Self-Help Strategies",
         text: "Pemakanan yang seimbang menyumbang kepada kesihatan mental yang baik.",
         reverseScored: false,
       },
       {
-        id: "mhlq_q14",
-        text: "Tempoh masa sesuatu simptom berlarutan merupakan antara kriteria penting untuk mendiagnosis kecelaruan mental.",
+        id: "mhlq_prs_q4",
+        component: "Self-Help Strategies",
+        text: "Melakukan sesuatu yang menyeronokkan menyumbang kepada kesihatan mental yang baik.",
+        reverseScored: false,
+      },
+      // 2. Erroneous Beliefs / Stereotypes (Item 5 - 7 | Julat Skor: 3 - 15 | Reverse Score: 6 - x)
+      {
+        id: "mhlq_prs_q5",
+        component: "Erroneous Beliefs / Stereotypes",
+        text: "Gangguan mental tidak mempengaruhi tingkah laku seseorang.",
+        reverseScored: true,
+      },
+      {
+        id: "mhlq_prs_q6",
+        component: "Erroneous Beliefs / Stereotypes",
+        text: "Gangguan mental tidak mempengaruhi perasaan seseorang.",
+        reverseScored: true,
+      },
+      {
+        id: "mhlq_prs_q7",
+        component: "Erroneous Beliefs / Stereotypes",
+        text: "Hanya orang dewasa mengalami gangguan mental.",
+        reverseScored: true,
+      },
+      // 3. Help-Seeking & First Aid Skills (Item 8 - 10 | Julat Skor: 3 - 15)
+      {
+        id: "mhlq_prs_q8",
+        component: "Help-Seeking & First Aid Skills",
+        text: "Jika saya mengalami gangguan mental, saya akan mendapatkan bantuan ahli psikologi.",
         reverseScored: false,
       },
       {
-        id: "mhlq_q15",
-        text: "Penggunaan alkohol secara berlebihan boleh menyebabkan masalah atau kecelaruan mental.",
+        id: "mhlq_prs_q9",
+        component: "Help-Seeking & First Aid Skills",
+        text: "Jika seseorang yang rapat dengan saya mengalami gangguan mental, saya akan menggalakkannya untuk berjumpa dengan pakar psikiatri.",
         reverseScored: false,
       },
       {
-        id: "mhlq_q16",
-        text: "Jika orang yang rapat dengan saya mengalami kecelaruan mental, saya akan menggalakkannya berjumpa ahli psikologi.",
+        id: "mhlq_prs_q10",
+        component: "Help-Seeking & First Aid Skills",
+        text: "Jika saya mengalami gangguan mental, saya akan mendapatkan bantuan pakar psikiatri.",
+        reverseScored: false,
+      },
+      // 4. Knowledge of Mental Health Problems (Item 11 - 16 | Julat Skor: 6 - 30)
+      {
+        id: "mhlq_prs_q11",
+        component: "Knowledge of Mental Health Problems",
+        text: "Perubahan dalam fungsi otak boleh menyebabkan permulaan gangguan mental.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_prs_q12",
+        component: "Knowledge of Mental Health Problems",
+        text: "Salah satu simptom kemurungan ialah kehilangan minat atau keseronokan dalam kebanyakan perkara.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_prs_q13",
+        component: "Knowledge of Mental Health Problems",
+        text: "Tempoh simptom merupakan salah satu kriteria penting dalam diagnosis gangguan mental.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_prs_q14",
+        component: "Knowledge of Mental Health Problems",
+        text: "Gangguan mental mempengaruhi pemikiran seseorang.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_prs_q15",
+        component: "Knowledge of Mental Health Problems",
+        text: "Seseorang yang mengidap skizofrenia mungkin melihat dan mendengar perkara yang tidak dilihat dan didengar oleh orang lain.",
+        reverseScored: false,
+      },
+      {
+        id: "mhlq_prs_q16",
+        component: "Knowledge of Mental Health Problems",
+        text: "Situasi yang sangat tertekan boleh menyebabkan gangguan mental.",
         reverseScored: false,
       },
     ];
@@ -407,6 +478,7 @@
     return items.map((item) => ({
       id: item.id,
       type: "likert",
+      component: item.component,
       text: item.text,
       helpText: "",
       required: true,
@@ -419,44 +491,86 @@
     }));
   }
 
+  function buildMhlqSubscales() {
+    return [
+      {
+        id: "sub_self_help",
+        name: "Self-Help Strategies",
+        bands: [
+          { min: 4, max: 9, label: "Rendah (Low)" },
+          { min: 10, max: 14, label: "Sederhana (Moderate)" },
+          { min: 15, max: 20, label: "Tinggi (High)" },
+        ],
+      },
+      {
+        id: "sub_erroneous",
+        name: "Erroneous Beliefs / Stereotypes",
+        bands: [
+          { min: 3, max: 6, label: "Rendah (Low)" },
+          { min: 7, max: 11, label: "Sederhana (Moderate)" },
+          { min: 12, max: 15, label: "Tinggi (High)" },
+        ],
+      },
+      {
+        id: "sub_help_seeking",
+        name: "Help-Seeking & First Aid Skills",
+        bands: [
+          { min: 3, max: 6, label: "Rendah (Low)" },
+          { min: 7, max: 11, label: "Sederhana (Moderate)" },
+          { min: 12, max: 15, label: "Tinggi (High)" },
+        ],
+      },
+      {
+        id: "sub_knowledge",
+        name: "Knowledge of Mental Health Problems",
+        bands: [
+          { min: 6, max: 13, label: "Rendah (Low)" },
+          { min: 14, max: 22, label: "Sederhana (Moderate)" },
+          { min: 23, max: 30, label: "Tinggi (High)" },
+        ],
+      },
+    ];
+  }
+
   function getDefaultSurveys() {
     return [
       {
         id: "hope_s1",
         programId: "hope",
-        code: "MHLQ",
-        title: "Soal Selidik Literasi Kesihatan Mental (MHLq-SVa)",
+        code: "MHLq-SVa",
+        title: "MHLq-SVa (Mental Health Literacy Questionnaire - Short Version)",
         status: "active",
         isStarterTemplate: false,
         collectRespondentInfo: true,
         scoringEnabled: true,
         description:
-          "Soal selidik 16 item (skala 1 hingga 5) bagi menilai literasi kesihatan mental merangkumi pengetahuan, kepercayaan salah, bantuan awal, dan strategi bantu diri.",
+          "Sasaran: Pelajar PRS. 16 item skala Likert 1 hingga 5 (1 = Sangat Tidak Setuju hingga 5 = Sangat Setuju) mengikut 4 komponen literasi kesihatan mental.",
         questions: buildMhlqQuestions(),
+        subscales: buildMhlqSubscales(),
         scoreBands: [
           {
             id: "mhlq_b1",
             min: 16,
-            max: 37,
-            label: "Literasi Kesihatan Mental Rendah",
+            max: 36,
+            label: "Rendah (Low)",
             description:
-              "Tahap pemahaman asas, strategi bantu diri, dan kesedaran mencari bantuan masih rendah. Disarankan mengikuti sesi pendidikan kesihatan mental serta mendapatkan bimbingan profesional jika diperlukan.",
+              "Tahap literasi kesihatan mental berada pada paras rendah (16 hingga 36). Disarankan memperkukuh pengetahuan asas, mengurangkan stereotaip, serta membina kesedaran mendapatkan bantuan profesional.",
           },
           {
             id: "mhlq_b2",
-            min: 38,
+            min: 37,
             max: 58,
-            label: "Literasi Kesihatan Mental Sederhana",
+            label: "Sederhana (Moderate)",
             description:
-              "Mempunyai pengetahuan asas kesihatan mental yang memadai, namun masih boleh diperkukuh dari aspek mengenali simptom, mengurangkan stereotaip, dan langkah mencari bantuan awal.",
+              "Tahap literasi kesihatan mental berada pada paras sederhana (37 hingga 58). Pemahaman asas adalah memadai dan boleh dipertingkat melalui bimbingan lanjut serta amalan bantu diri.",
           },
           {
             id: "mhlq_b3",
             min: 59,
             max: 80,
-            label: "Literasi Kesihatan Mental Tinggi",
+            label: "Tinggi (High)",
             description:
-              "Mempunyai kefahaman yang baik tentang masalah kesihatan mental, kurang dipengaruhi stereotaip, serta bersedia mengamalkan strategi bantu diri dan mendapatkan bantuan profesional.",
+              "Tahap literasi kesihatan mental berada pada paras tinggi (59 hingga 80). Mempunyai kefahaman yang baik, kurang stereotaip, serta bersedia membantu diri dan mendapatkan bantuan profesional.",
           },
         ],
       },
@@ -673,11 +787,20 @@
     return {
       id: typeof q?.id === "string" && q.id ? q.id : makeId("q"),
       type,
+      component: String(q?.component ?? "").trim(),
       text: String(q?.text ?? ""),
       helpText: String(q?.helpText ?? ""),
       required: Boolean(q?.required),
       reverseScored: type === "likert" && Boolean(q?.reverseScored),
       options,
+    };
+  }
+
+  function normalizeSubscale(sub) {
+    return {
+      id: typeof sub?.id === "string" && sub.id ? sub.id : makeId("sub"),
+      name: String(sub?.name ?? "").trim(),
+      bands: Array.isArray(sub?.bands) ? sub.bands.map(normalizeBand) : [],
     };
   }
 
@@ -707,6 +830,9 @@
       collectRespondentInfo: s?.collectRespondentInfo !== false,
       scoringEnabled: Boolean(s?.scoringEnabled),
       questions: Array.isArray(s?.questions) ? s.questions.map(normalizeQuestion) : [],
+      subscales: Array.isArray(s?.subscales)
+        ? s.subscales.map(normalizeSubscale).filter((sub) => sub.name)
+        : [],
       scoreBands: Array.isArray(s?.scoreBands) ? s.scoreBands.map(normalizeBand) : [],
     };
   }
@@ -754,13 +880,18 @@
       state.surveys = loadedSurveys;
       const defaultMhlq = getDefaultSurveys().find((s) => s.id === "hope_s1");
       if (defaultMhlq) {
-        const legacyIdx = state.surveys.findIndex(
-          (s) =>
-            s.id === "hope_s1" &&
+        const legacyIdx = state.surveys.findIndex((s) => {
+          if (s.id !== "hope_s1") return false;
+          const isOldPlaceholder =
             s.isStarterTemplate &&
             s.questions.length === 2 &&
-            s.questions[0]?.id === "hope_q1"
-        );
+            s.questions[0]?.id === "hope_q1";
+          const isPriorDraftMhlq =
+            s.questions.length === 16 &&
+            s.questions[0]?.id === "mhlq_q1" &&
+            (!Array.isArray(s.subscales) || s.subscales.length === 0);
+          return isOldPlaceholder || isPriorDraftMhlq;
+        });
         if (legacyIdx !== -1) {
           state.surveys[legacyIdx] = defaultMhlq;
           saveSurveys(false, "none");
@@ -1089,6 +1220,267 @@
         (b) => Number.isFinite(b.min) && Number.isFinite(b.max) && score >= b.min && score <= b.max
       ) || null
     );
+  }
+
+  function formatPercent(score, max) {
+    if (!Number.isFinite(score) || !Number.isFinite(max) || max <= 0) return null;
+    return Number(((score / max) * 100).toFixed(1));
+  }
+
+  function getSubscaleToneClass(label) {
+    const low = String(label || "").toLowerCase();
+    if (low.includes("tinggi") || low.includes("high")) return "subscale-band subscale-band-high";
+    if (low.includes("sederhana") || low.includes("moderate")) return "subscale-band subscale-band-mod";
+    if (low.includes("rendah") || low.includes("low")) return "subscale-band subscale-band-low";
+    return "subscale-band";
+  }
+
+  function computeSubscaleResults(survey, answerRecords) {
+    if (!survey || !survey.scoringEnabled) return [];
+    const definedSubs = Array.isArray(survey.subscales) ? survey.subscales : [];
+    const questionCompNames = [];
+    survey.questions.forEach((q) => {
+      if (q.component && isScoredQuestion(q) && !questionCompNames.includes(q.component)) {
+        questionCompNames.push(q.component);
+      }
+    });
+    if (definedSubs.length === 0 && questionCompNames.length === 0) return [];
+
+    const orderedNames = [];
+    definedSubs.forEach((s) => {
+      if (s.name && !orderedNames.includes(s.name)) orderedNames.push(s.name);
+    });
+    questionCompNames.forEach((name) => {
+      if (!orderedNames.includes(name)) orderedNames.push(name);
+    });
+
+    const ansByQid = new Map((answerRecords || []).map((a) => [a.questionId, a]));
+    const results = [];
+
+    orderedNames.forEach((compName) => {
+      const compQuestions = survey.questions.filter(
+        (q) => q.component === compName && isScoredQuestion(q)
+      );
+      if (compQuestions.length === 0) return;
+
+      const bounds = computeSurveyScoreBounds({ questions: compQuestions });
+      let score = 0;
+      compQuestions.forEach((q) => {
+        const ans = ansByQid.get(q.id);
+        score += ans && Number.isFinite(Number(ans.score)) ? Number(ans.score) : 0;
+      });
+
+      const subDef = definedSubs.find((s) => s.name === compName);
+      const band = subDef
+        ? subDef.bands.find(
+            (b) => Number.isFinite(b.min) && Number.isFinite(b.max) && score >= b.min && score <= b.max
+          ) || null
+        : null;
+
+      results.push({
+        name: compName,
+        itemCount: compQuestions.length,
+        score,
+        min: bounds.min,
+        max: bounds.max,
+        percent: formatPercent(score, bounds.max),
+        bandLabel: band ? band.label : "",
+        bands: subDef ? subDef.bands.map((b) => ({ min: b.min, max: b.max, label: b.label })) : [],
+      });
+    });
+
+    return results;
+  }
+
+  function renderCutoffReferenceTableHtml(survey, activeScoresByComp = null, totalScore = null) {
+    if (!survey || !survey.scoringEnabled) return "";
+    const bounds = computeSurveyScoreBounds(survey);
+    if (bounds.scoredCount === 0) return "";
+
+    const subs = Array.isArray(survey.subscales) ? survey.subscales : [];
+    const compNames = [];
+    subs.forEach((s) => {
+      if (s.name && !compNames.includes(s.name)) compNames.push(s.name);
+    });
+    survey.questions.forEach((q) => {
+      if (q.component && isScoredQuestion(q) && !compNames.includes(q.component)) {
+        compNames.push(q.component);
+      }
+    });
+
+    const totalBands = Array.isArray(survey.scoreBands) ? survey.scoreBands : [];
+    const sampleBands =
+      (subs.find((s) => Array.isArray(s.bands) && s.bands.length > 0)?.bands) ||
+      totalBands;
+    const bandCount = sampleBands.length;
+
+    if (compNames.length === 0 && totalBands.length === 0) return "";
+
+    const bandHeadCols =
+      bandCount > 0
+        ? sampleBands
+            .map((b, idx) => `<th>${escapeHtml(b.label || `Tahap ${idx + 1}`)}</th>`)
+            .join("")
+        : "";
+
+    const bodyRows = compNames
+      .map((name) => {
+        const compQs = survey.questions.filter((q) => q.component === name && isScoredQuestion(q));
+        const cb = computeSurveyScoreBounds({ questions: compQs });
+        const subDef = subs.find((s) => s.name === name);
+        const rowBands = subDef && Array.isArray(subDef.bands) ? subDef.bands : [];
+        const userScore = activeScoresByComp && activeScoresByComp.has(name)
+          ? activeScoresByComp.get(name)
+          : null;
+
+        const bandCells =
+          bandCount > 0
+            ? Array.from({ length: bandCount }, (_, idx) => {
+                const b = rowBands[idx];
+                if (!b) return `<td class="score-cell-num">-</td>`;
+                const hit =
+                  userScore !== null && userScore >= b.min && userScore <= b.max;
+                return `<td class="${hit ? "score-cell-hit" : "score-cell-num"}">${escapeHtml(b.min)} - ${escapeHtml(b.max)}</td>`;
+              }).join("")
+            : "";
+
+        return `
+          <tr>
+            <td>${escapeHtml(name)} (${compQs.length} item)</td>
+            <td class="score-cell-num">${escapeHtml(cb.min)} - ${escapeHtml(cb.max)}</td>
+            ${bandCells}
+          </tr>
+        `;
+      })
+      .join("");
+
+    const totalBandCells =
+      bandCount > 0
+        ? Array.from({ length: bandCount }, (_, idx) => {
+            const b = totalBands[idx];
+            if (!b) return `<td class="score-cell-num">-</td>`;
+            const hit =
+              totalScore !== null && totalScore >= b.min && totalScore <= b.max;
+            return `<td class="${hit ? "score-cell-hit" : "score-cell-strong"}">${escapeHtml(b.min)} - ${escapeHtml(b.max)}</td>`;
+          }).join("")
+        : "";
+
+    const totalLabel = `JUMLAH ${String(survey.code || "SKOR").toUpperCase()} (${bounds.scoredCount} item)`;
+
+    return `
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Komponen</th>
+              <th>Julat Min-Max</th>
+              ${bandHeadCols}
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+            <tr class="score-table-total">
+              <td>${escapeHtml(totalLabel)}</td>
+              <td class="score-cell-strong">${escapeHtml(bounds.min)} - ${escapeHtml(bounds.max)}</td>
+              ${totalBandCells}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderSubscaleRowsHtml(subscaleResults, record = null, survey = null) {
+    if (!Array.isArray(subscaleResults) || subscaleResults.length === 0) return "";
+    const hasAnyBand =
+      subscaleResults.some((s) => Boolean(s.bandLabel)) || Boolean(record && record.bandLabel);
+
+    const rowsHtml = subscaleResults
+      .map((sub) => {
+        const itemTag = sub.itemCount ? ` (${sub.itemCount} item)` : "";
+        const pctText =
+          sub.percent !== null && sub.percent !== undefined ? ` (${sub.percent}%)` : "";
+        const bandCell = hasAnyBand
+          ? `<td>${
+              sub.bandLabel
+                ? `<span class="${getSubscaleToneClass(sub.bandLabel)}">${escapeHtml(sub.bandLabel)}</span>`
+                : `<span class="score-cell-num">-</span>`
+            }</td>`
+          : "";
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(sub.name)}</strong>${escapeHtml(itemTag)}</td>
+            <td class="score-cell-num">${escapeHtml(sub.min)} - ${escapeHtml(sub.max)}</td>
+            <td class="score-cell-strong">${escapeHtml(sub.score)} / ${escapeHtml(sub.max)}${escapeHtml(pctText)}</td>
+            ${bandCell}
+          </tr>
+        `;
+      })
+      .join("");
+
+    let totalRowHtml = "";
+    if (record && record.scoringEnabled && Number.isFinite(record.totalScore)) {
+      const totalItems = subscaleResults.reduce((sum, s) => sum + (s.itemCount || 0), 0);
+      const totalPct =
+        record.scorePercent !== null && record.scorePercent !== undefined
+          ? ` (${record.scorePercent}%)`
+          : "";
+      const totalBandCell = hasAnyBand
+        ? `<td>${
+            record.bandLabel
+              ? `<span class="${getSubscaleToneClass(record.bandLabel)}">${escapeHtml(record.bandLabel)}</span>`
+              : `<span class="score-cell-num">-</span>`
+          }</td>`
+        : "";
+      totalRowHtml = `
+        <tr class="score-table-total">
+          <td>JUMLAH ${escapeHtml(String(record.surveyCode || "SKOR").toUpperCase())}${totalItems ? ` (${totalItems} item)` : ""}</td>
+          <td class="score-cell-strong">${escapeHtml(record.scoreMin)} - ${escapeHtml(record.scoreMax)}</td>
+          <td class="score-cell-strong">${escapeHtml(record.totalScore)} / ${escapeHtml(record.scoreMax)}${escapeHtml(totalPct)}</td>
+          ${totalBandCell}
+        </tr>
+      `;
+    }
+
+    let refDetailsHtml = "";
+    if (survey && (hasAnyBand || (Array.isArray(survey.subscales) && survey.subscales.length > 0))) {
+      const scoreMap = new Map(subscaleResults.map((s) => [s.name, s.score]));
+      const refTable = renderCutoffReferenceTableHtml(
+        survey,
+        scoreMap,
+        record ? record.totalScore : null
+      );
+      if (refTable) {
+        refDetailsHtml = `
+          <details class="score-ref-details">
+            <summary>Lihat jadual rujukan julat skor (Cut-Off)</summary>
+            ${refTable}
+          </details>
+        `;
+      }
+    }
+
+    return `
+      <p class="result-subscales-title">Jadual Keputusan Mengikut Komponen</p>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Komponen</th>
+              <th>Julat</th>
+              <th>Skor Anda</th>
+              ${hasAnyBand ? "<th>Tahap</th>" : ""}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+            ${totalRowHtml}
+          </tbody>
+        </table>
+      </div>
+      ${refDetailsHtml}
+    `;
   }
 
   function switchMode(mode, targetId = null) {
@@ -1778,6 +2170,10 @@
     const program = getProgramById(survey.programId);
     const bounds = computeSurveyScoreBounds(survey);
     const band = survey.scoringEnabled ? findScoreBand(survey, totalScore) : null;
+    const scorePercent = survey.scoringEnabled ? formatPercent(totalScore, bounds.max) : null;
+    const subscaleResults = survey.scoringEnabled
+      ? computeSubscaleResults(survey, answerRecords)
+      : [];
 
     const record = {
       id: makeId("resp"),
@@ -1792,12 +2188,15 @@
       totalScore: survey.scoringEnabled ? totalScore : null,
       scoreMin: survey.scoringEnabled ? bounds.min : null,
       scoreMax: survey.scoringEnabled ? bounds.max : null,
-      bandLabel: survey.scoringEnabled
-        ? band
-          ? band.label
-          : "Tiada julat sepadan"
-        : null,
+      scorePercent,
+      bandLabel:
+        survey.scoringEnabled && survey.scoreBands.length > 0
+          ? band
+            ? band.label
+            : "Tiada julat sepadan"
+          : null,
       bandDescription: survey.scoringEnabled && band ? band.description : "",
+      subscaleResults,
       answers: answerRecords,
     };
 
@@ -1853,13 +2252,36 @@
     if (record.scoringEnabled) {
       dom.resultScorePanel.classList.remove("hidden");
       dom.resultTotalScore.textContent = String(record.totalScore);
-      dom.resultScoreRange.textContent = `(Julat: ${record.scoreMin} hingga ${record.scoreMax})`;
-      dom.resultBandLabel.textContent = record.bandLabel;
-      dom.resultBandText.textContent =
-        record.bandDescription ||
-        "Tiada tafsiran ditetapkan bagi julat skor ini.";
+      const pctStr =
+        record.scorePercent !== null && record.scorePercent !== undefined
+          ? ` / ${record.scoreMax} (${record.scorePercent}%)`
+          : ` (Julat: ${record.scoreMin} hingga ${record.scoreMax})`;
+      dom.resultScoreRange.textContent = pctStr;
+      if (record.bandLabel) {
+        dom.resultBandLabel.classList.remove("hidden");
+        dom.resultBandLabel.textContent = record.bandLabel;
+        dom.resultBandText.classList.remove("hidden");
+        dom.resultBandText.textContent =
+          record.bandDescription ||
+          "Tiada tafsiran ditetapkan bagi julat skor ini.";
+      } else {
+        dom.resultBandLabel.classList.add("hidden");
+        dom.resultBandLabel.textContent = "";
+        dom.resultBandText.classList.add("hidden");
+        dom.resultBandText.textContent = "";
+      }
+      if (dom.resultSubscalesPanel) {
+        const activeSurvey = getSurveyById(record.surveyId);
+        const subHtml = renderSubscaleRowsHtml(record.subscaleResults, record, activeSurvey);
+        dom.resultSubscalesPanel.innerHTML = subHtml;
+        dom.resultSubscalesPanel.classList.toggle("hidden", !subHtml);
+      }
     } else {
       dom.resultScorePanel.classList.add("hidden");
+      if (dom.resultSubscalesPanel) {
+        dom.resultSubscalesPanel.innerHTML = "";
+        dom.resultSubscalesPanel.classList.add("hidden");
+      }
     }
 
     dom.resultSavedNote.textContent = saved
@@ -1939,6 +2361,883 @@
     if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
       state.lastFocusedElement.focus();
     }
+  }
+
+  /* ==================== QUICK PASTE & GENERATE PARSER ==================== */
+
+  function cleanDashes(text) {
+    return String(text ?? "").replace(/[\u2013\u2014]/g, "-").trim();
+  }
+
+  function makeShortCode(title, fallback = "BARU") {
+    const cleaned = cleanDashes(title);
+    if (!cleaned) return fallback;
+    const parenIdx = cleaned.indexOf("(");
+    if (parenIdx > 1 && parenIdx <= 20) {
+      return cleaned.slice(0, parenIdx).trim().slice(0, 24);
+    }
+    const words = cleaned.replace(/[^A-Za-z0-9\s-]/g, " ").trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return fallback;
+    if (words[0].length >= 2 && words[0].length <= 14) {
+      return words.slice(0, 2).join(" ").slice(0, 24);
+    }
+    return words.map((w) => w[0]).join("").toUpperCase().slice(0, 12) || fallback;
+  }
+
+  function buildOptionsForScale(scaleKey, qId) {
+    const preset = LIKERT_PRESETS[scaleKey];
+    if (!preset) return [];
+    return preset.options.map((o, idx) => ({
+      id: `${qId}_o${idx + 1}`,
+      label: o.label,
+      value: o.value,
+    }));
+  }
+
+  function capFirst(str) {
+    const s = String(str || "").trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+
+  function stripIntensityPrefix(label) {
+    return capFirst(String(label || "").replace(/^(?:sangat|amat|strongly|very)\s+/i, ""));
+  }
+
+  function buildScaleTemplateFromSpec(text) {
+    const s = String(text || "");
+    const anchorMatch = s.match(
+      /(\d+)\s*=\s*([^=]+?)\s+(?:hingga|to|until)\s+(\d+)\s*=\s*([^)\u2013\u2014|;]+)/i
+    );
+    if (anchorMatch) {
+      const minV = Number(anchorMatch[1]);
+      const lowLbl = cleanDashes(anchorMatch[2]);
+      const maxV = Number(anchorMatch[3]);
+      const highLbl = cleanDashes(anchorMatch[4]);
+      const span = maxV - minV;
+      if (Number.isFinite(minV) && Number.isFinite(maxV) && span >= 1 && span <= 10) {
+        if (span === 3) {
+          return [
+            { label: capFirst(lowLbl), value: minV },
+            { label: stripIntensityPrefix(lowLbl), value: minV + 1 },
+            { label: stripIntensityPrefix(highLbl), value: minV + 2 },
+            { label: capFirst(highLbl), value: maxV },
+          ];
+        }
+        if (span === 4) {
+          return [
+            { label: capFirst(lowLbl), value: minV },
+            { label: stripIntensityPrefix(lowLbl), value: minV + 1 },
+            { label: "Tidak pasti", value: minV + 2 },
+            { label: stripIntensityPrefix(highLbl), value: minV + 3 },
+            { label: capFirst(highLbl), value: maxV },
+          ];
+        }
+        const opts = [];
+        for (let v = minV; v <= maxV; v += 1) {
+          const lbl = v === minV ? capFirst(lowLbl) : v === maxV ? capFirst(highLbl) : String(v);
+          opts.push({ label: lbl, value: v });
+        }
+        return opts;
+      }
+    }
+    if (/skala\s*1\s*[-\u2013\u2014]\s*4/i.test(s)) return LIKERT_PRESETS.likely4.options;
+    if (/skala\s*0\s*[-\u2013\u2014]\s*3/i.test(s)) return LIKERT_PRESETS.freq4.options;
+    if (/skala\s*0\s*[-\u2013\u2014]\s*4/i.test(s)) return LIKERT_PRESETS.stress5.options;
+    if (/skala\s*1\s*[-\u2013\u2014]\s*5/i.test(s)) return LIKERT_PRESETS.agree5.options;
+    return null;
+  }
+
+  function cloneOptionsFromTemplate(template, qId) {
+    return template.map((o, idx) => ({
+      id: `${qId}_o${idx + 1}`,
+      label: o.label,
+      value: o.value,
+    }));
+  }
+
+  function unescapeJsString(raw) {
+    return String(raw || "")
+      .replace(/\\n/g, "\n")
+      .replace(/\\r/g, "")
+      .replace(/\\t/g, " ")
+      .replace(/\\(['"\\])/g, "$1");
+  }
+
+  function extractQuotedStrings(str) {
+    const out = [];
+    const re = /'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)"/g;
+    let m = re.exec(str);
+    while (m) {
+      out.push(unescapeJsString(m[1] !== undefined ? m[1] : m[2]));
+      m = re.exec(str);
+    }
+    return out;
+  }
+
+  function extractJsObjectBodies(code) {
+    const bodies = [];
+    let inSingle = false;
+    let inDouble = false;
+    let escaped = false;
+    let start = -1;
+    let depth = 0;
+
+    for (let i = 0; i < code.length; i += 1) {
+      const ch = code[i];
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (inSingle) {
+        if (ch === "\\") escaped = true;
+        else if (ch === "'") inSingle = false;
+        continue;
+      }
+      if (inDouble) {
+        if (ch === "\\") escaped = true;
+        else if (ch === '"') inDouble = false;
+        continue;
+      }
+      if (ch === "'") {
+        inSingle = true;
+      } else if (ch === '"') {
+        inDouble = true;
+      } else if (ch === "{") {
+        depth += 1;
+        start = i + 1;
+      } else if (ch === "}") {
+        if (start !== -1) {
+          bodies.push(code.slice(start, i));
+          start = -1;
+        }
+        depth = Math.max(0, depth - 1);
+      }
+    }
+    return bodies;
+  }
+
+  function extractObjectProp(objBody, propNames) {
+    const namesPattern = propNames.join("|");
+    const strRe = new RegExp(
+      `(?:^|[,{\\s])(?:${namesPattern})\\s*:\\s*(?:'((?:\\\\.|[^'\\\\])*)'|"((?:\\\\.|[^"\\\\])*)")`,
+      "i"
+    );
+    const sm = objBody.match(strRe);
+    if (sm) return unescapeJsString(sm[1] !== undefined ? sm[1] : sm[2]);
+    const numRe = new RegExp(`(?:^|[,{\\s])(?:${namesPattern})\\s*:\\s*(-?\\d+(?:\\.\\d+)?)`, "i");
+    const nm = objBody.match(numRe);
+    if (nm) return Number(nm[1]);
+    const boolRe = new RegExp(`(?:^|[,{\\s])(?:${namesPattern})\\s*:\\s*(true|false)`, "i");
+    const bm = objBody.match(boolRe);
+    if (bm) return bm[1].toLowerCase() === "true";
+    return undefined;
+  }
+
+  function parseAppsScriptForm(input, opts = {}) {
+    const programId = opts.programId || state.programs[0]?.id || "hope";
+    const defaultStatus = opts.status || "active";
+    const scoringOpt = opts.scoringEnabled !== false;
+
+    const createMatch = input.match(
+      /FormApp\.create\(\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")\s*\)/
+    );
+    const descMatch = input.match(
+      /\.setDescription\(\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")\s*\)/
+    );
+    const rawTitle = createMatch
+      ? unescapeJsString(createMatch[1] !== undefined ? createMatch[1] : createMatch[2])
+      : "";
+    const rawDesc = descMatch
+      ? unescapeJsString(descMatch[1] !== undefined ? descMatch[1] : descMatch[2])
+      : "";
+
+    // Detect reverse-scored item numbers from reverseScale / reverseItems maps or arrays
+    const reverseNumbers = new Set();
+    const revObjRe = /(?:var|let|const)\s+\w*reverse\w*\s*=\s*\{([^}]*)\}/gi;
+    let rm = revObjRe.exec(input);
+    while (rm) {
+      const pairRe = /(\d+)\s*:\s*true/gi;
+      let pm = pairRe.exec(rm[1]);
+      while (pm) {
+        reverseNumbers.add(Number(pm[1]));
+        pm = pairRe.exec(rm[1]);
+      }
+      rm = revObjRe.exec(input);
+    }
+    const revArrRe = /(?:var|let|const)\s+\w*reverse\w*\s*=\s*\[([^\]]*)\]/gi;
+    let am = revArrRe.exec(input);
+    while (am) {
+      const numRe = /\d+/g;
+      let nm = numRe.exec(am[1]);
+      while (nm) {
+        reverseNumbers.add(Number(nm[0]));
+        nm = numRe.exec(am[1]);
+      }
+      am = revArrRe.exec(input);
+    }
+
+    // Detect component item ranges from scorer vars + output header mapping
+    const varItemNums = new Map();
+    const sumRe = /(?:var|let|const)\s+(\w+)\s*=\s*((?:s\[\d+\]\s*\+?\s*)+);/g;
+    let sm = sumRe.exec(input);
+    while (sm) {
+      const nums = [...sm[2].matchAll(/s\[(\d+)\]/g)].map((x) => Number(x[1]));
+      if (nums.length > 0) varItemNums.set(sm[1], nums);
+      sm = sumRe.exec(input);
+    }
+    const loopRe =
+      /for\s*\([^;]*=\s*(\d+)\s*;[^;]*<=\s*(\d+)\s*;[^)]*\)\s*\{?\s*(\w+)\s*\+=\s*s\[/g;
+    let lm = loopRe.exec(input);
+    while (lm) {
+      const startN = Number(lm[1]);
+      const endN = Number(lm[2]);
+      const nums = [];
+      for (let n = startN; n <= endN; n += 1) nums.push(n);
+      varItemNums.set(lm[3], nums);
+      lm = loopRe.exec(input);
+    }
+
+    const itemComponentByNum = new Map();
+    const headerBlock = input.match(/output\s*=\s*\[\s*\[([\s\S]*?)\]\s*\]/);
+    const pushBlock = input.match(/output\.push\(\s*\[([\s\S]*?)\]\s*\)/);
+    if (headerBlock && pushBlock) {
+      const headerCols = extractQuotedStrings(headerBlock[1]);
+      const pushCols = pushBlock[1].split(",").map((c) => c.trim());
+      pushCols.forEach((varName, idx) => {
+        if (!varItemNums.has(varName)) return;
+        const rawLabel = headerCols[idx] || varName;
+        const cleanLabel = cleanDashes(rawLabel.replace(/\([^)]*\)\s*$/, ""));
+        varItemNums.get(varName).forEach((n) => itemComponentByNum.set(n, cleanLabel));
+      });
+    }
+
+    const questions = [];
+    let hasRespondentFields = false;
+
+    // 1. Direct FormApp item builder calls (addTextItem, addParagraphTextItem, addMultipleChoiceItem, addCheckboxItem, addScaleItem)
+    const directItemRe =
+      /\b\w+\.(addTextItem|addParagraphTextItem|addMultipleChoiceItem|addCheckboxItem|addScaleItem)\(\)([\s\S]*?);/g;
+    let dm = directItemRe.exec(input);
+    let directScaleCounter = 0;
+    while (dm) {
+      const method = dm[1];
+      const chain = dm[2];
+      // Skip loop template calls like .setTitle(item.q)
+      const titleMatch = chain.match(
+        /\.setTitle\(\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")\s*\)/
+      );
+      if (titleMatch) {
+        const qText = cleanDashes(
+          unescapeJsString(titleMatch[1] !== undefined ? titleMatch[1] : titleMatch[2])
+        );
+        const isReq = !/\.setRequired\(\s*false\s*\)/i.test(chain);
+        if (/(?:nama\s+penuh|nama\s+sekolah|jantina|email|telefon)/i.test(qText)) {
+          hasRespondentFields = true;
+        }
+        const qId = makeId("q");
+        if (method === "addTextItem" || method === "addParagraphTextItem") {
+          questions.push({
+            id: qId,
+            type: method === "addParagraphTextItem" ? "long_text" : "short_text",
+            component: "",
+            text: qText,
+            helpText: "",
+            required: isReq,
+            reverseScored: false,
+            options: [],
+          });
+        } else if (method === "addMultipleChoiceItem" || method === "addCheckboxItem") {
+          const choicesMatch = chain.match(/\.setChoiceValues\(\s*\[([\s\S]*?)\]\s*\)/);
+          const labels = choicesMatch ? extractQuotedStrings(choicesMatch[1]) : [];
+          const hasScaleLater = /addScaleItem/.test(input);
+          questions.push({
+            id: qId,
+            type: method === "addCheckboxItem" ? "multiple_choice" : "single_choice",
+            component: "",
+            text: qText,
+            helpText: "",
+            required: isReq,
+            reverseScored: false,
+            options: labels.map((lbl, idx) => ({
+              id: `${qId}_o${idx + 1}`,
+              label: cleanDashes(lbl),
+              value: hasScaleLater ? 0 : idx + 1,
+            })),
+          });
+        } else if (method === "addScaleItem") {
+          directScaleCounter += 1;
+          const bMatch = chain.match(/\.setBounds\(\s*(\d+)\s*,\s*(\d+)\s*\)/);
+          const lMatch = chain.match(
+            /\.setLabels\(\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")\s*,\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")\s*\)/
+          );
+          const minV = bMatch ? Number(bMatch[1]) : 1;
+          const maxV = bMatch ? Number(bMatch[2]) : 5;
+          const lowLbl = lMatch
+            ? unescapeJsString(lMatch[1] !== undefined ? lMatch[1] : lMatch[2])
+            : String(minV);
+          const highLbl = lMatch
+            ? unescapeJsString(lMatch[3] !== undefined ? lMatch[3] : lMatch[4])
+            : String(maxV);
+          const numMatch = qText.match(/^(\d{1,2})\.\s*/);
+          const itemNum = numMatch ? Number(numMatch[1]) : directScaleCounter;
+          const tpl =
+            buildScaleTemplateFromSpec(`${minV} = ${lowLbl} hingga ${maxV} = ${highLbl}`) ||
+            LIKERT_PRESETS.agree5.options;
+          questions.push({
+            id: qId,
+            type: "likert",
+            component: itemComponentByNum.get(itemNum) || "",
+            text: qText.replace(/^\d{1,2}\.\s*/, "").trim(),
+            helpText: "",
+            required: isReq,
+            reverseScored: reverseNumbers.has(itemNum),
+            options: cloneOptionsFromTemplate(tpl, qId),
+          });
+        }
+      }
+      dm = directItemRe.exec(input);
+    }
+
+    // 2. Structured JS item array objects: { q: '...', min: 1, max: 4, low: '...', high: '...' }
+    const objBodies = extractJsObjectBodies(input);
+    let arrayScaleIdx = 0;
+    objBodies.forEach((body) => {
+      const rawQ = extractObjectProp(body, ["q", "question", "title", "text"]);
+      if (typeof rawQ === "string" && rawQ.trim().length >= 3) {
+        const minV = extractObjectProp(body, ["min", "minValue", "lower"]);
+        const maxV = extractObjectProp(body, ["max", "maxValue", "upper"]);
+        const lowLbl = extractObjectProp(body, ["low", "lowLabel", "minLabel"]);
+        const highLbl = extractObjectProp(body, ["high", "highLabel", "maxLabel"]);
+        const explicitRev = extractObjectProp(body, ["reverse", "reverseScored"]);
+        const explicitComp = extractObjectProp(body, ["component", "subscale", "dimension"]);
+
+        if (typeof minV === "number" && typeof maxV === "number" && maxV > minV) {
+          arrayScaleIdx += 1;
+          const cleanedQ = cleanDashes(rawQ);
+          const numMatch = cleanedQ.match(/^(\d{1,2})\.\s*/);
+          const itemNum = numMatch ? Number(numMatch[1]) : arrayScaleIdx;
+          const qText = cleanedQ.replace(/^\d{1,2}\.\s*/, "").trim();
+          const spec = `${minV} = ${lowLbl || minV} hingga ${maxV} = ${highLbl || maxV}`;
+          const tpl = buildScaleTemplateFromSpec(spec) || LIKERT_PRESETS.agree5.options;
+          const qId = makeId("q");
+          questions.push({
+            id: qId,
+            type: "likert",
+            component:
+              (typeof explicitComp === "string" && cleanDashes(explicitComp)) ||
+              itemComponentByNum.get(itemNum) ||
+              "",
+            text: qText,
+            helpText: "",
+            required: true,
+            reverseScored: Boolean(explicitRev) || reverseNumbers.has(itemNum),
+            options: cloneOptionsFromTemplate(tpl, qId),
+          });
+        }
+      }
+    });
+
+    if (questions.length === 0) {
+      return {
+        ok: false,
+        error: "Kod Apps Script dikesan tetapi tiada soalan FormApp ditemui.",
+      };
+    }
+
+    const finalTitle = cleanDashes(opts.title) || cleanDashes(rawTitle) || "Kaji Selidik Apps Script";
+    const parenCodeMatch = finalTitle.match(/\(([A-Za-z0-9\s-]{2,16})\)/);
+    const derivedCode = parenCodeMatch
+      ? parenCodeMatch[1].trim()
+      : makeShortCode(finalTitle, "SKRIP");
+    const finalCode = cleanDashes(opts.code) || derivedCode;
+    const hasScored = questions.some((q) => q.type === "likert");
+
+    const survey = normalizeSurvey(
+      {
+        id: makeId("survey"),
+        programId,
+        code: finalCode,
+        title: finalTitle,
+        status: defaultStatus,
+        isStarterTemplate: false,
+        collectRespondentInfo: !hasRespondentFields,
+        scoringEnabled: hasScored ? scoringOpt : false,
+        description: cleanDashes(rawDesc),
+        questions,
+        subscales: [],
+        scoreBands: [],
+      },
+      programId
+    );
+
+    return { ok: true, survey };
+  }
+
+  function parseQuickSurveyInput(rawText, opts = {}) {
+    const input = String(rawText ?? "").trim();
+    if (!input) return { ok: false, error: "Sila tampal teks soalan, kod Apps Script, atau JSON dahulu." };
+
+    // 0. Google Apps Script FormApp builder detection (safe static parse, no eval)
+    if (/(?:FormApp\.create|\.addScaleItem\s*\(|\.addTextItem\s*\()/i.test(input)) {
+      return parseAppsScriptForm(input, opts);
+    }
+
+    const programId = opts.programId || state.programs[0]?.id || "hope";
+    const defaultScale = opts.scaleKey || "agree5";
+    const defaultStatus = opts.status || "active";
+    const scoringOpt = opts.scoringEnabled !== false;
+
+    // 1. Direct JSON support
+    if (input.startsWith("{") || input.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(input);
+        let rawSurvey = null;
+        if (Array.isArray(parsed)) {
+          if (parsed.length > 0 && parsed[0] && Array.isArray(parsed[0].questions)) {
+            rawSurvey = parsed[0];
+          } else {
+            rawSurvey = {
+              title: cleanDashes(opts.title) || "Kaji Selidik Import",
+              code: cleanDashes(opts.code) || "IMPORT",
+              status: defaultStatus,
+              scoringEnabled: scoringOpt,
+              questions: parsed,
+            };
+          }
+        } else if (parsed && Array.isArray(parsed.surveys) && parsed.surveys[0]) {
+          rawSurvey = parsed.surveys[0];
+        } else if (parsed && typeof parsed === "object") {
+          rawSurvey = parsed;
+        }
+        if (!rawSurvey) {
+          return { ok: false, error: "Struktur JSON tidak dikenali." };
+        }
+        const normalized = normalizeSurvey(
+          {
+            ...rawSurvey,
+            id: makeId("survey"),
+            programId,
+            title: cleanDashes(opts.title) || cleanDashes(rawSurvey.title) || "Kaji Selidik Baharu",
+            code: cleanDashes(opts.code) || cleanDashes(rawSurvey.code) || makeShortCode(rawSurvey.title),
+            status: rawSurvey.status || defaultStatus,
+            isStarterTemplate: false,
+          },
+          programId
+        );
+        if (normalized.questions.length === 0) {
+          return { ok: false, error: "Tiada soalan ditemui dalam JSON." };
+        }
+        return { ok: true, survey: normalized };
+      } catch (err) {
+        return { ok: false, error: "Format JSON tidak sah. Semak tanda koma dan kurungan." };
+      }
+    }
+
+    // 2. Smart structured / plain text parser
+    const rawLines = input.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (rawLines.length === 0) {
+      return { ok: false, error: "Tiada soalan ditemui." };
+    }
+
+    let detectedTitle = "";
+    let detectedCode = "";
+    let detectedDesc = "";
+    let detectedScale = defaultScale;
+    let currentOptionsTemplate =
+      defaultScale === "short_text" || defaultScale === "long_text"
+        ? null
+        : (LIKERT_PRESETS[defaultScale] || LIKERT_PRESETS.agree5).options;
+    let currentComponent = "";
+    let sectionReverse = false;
+    let mode = "questions"; // questions | cutoffs
+    let bandHeaders = ["Rendah (Low)", "Sederhana (Moderate)", "Tinggi (High)"];
+
+    const questions = [];
+    const subscales = [];
+    const scoreBands = [];
+
+    const isComponentHeading = (line) => {
+      if (/^#{1,3}\s+/.test(line)) return true;
+      if (/^(?:komponen|subskala|bahagian|dimensi|section)\s*[:\-]/i.test(line)) return true;
+      if (/^\d{1,2}\.\s+.+\((?:item|julat|skor|skala|\d+\s*item)/i.test(line)) return true;
+      return false;
+    };
+
+    const extractComponentName = (line) => {
+      let name = line
+        .replace(/^#{1,3}\s+/, "")
+        .replace(/^(?:komponen|subskala|bahagian|dimensi|section)\s*[:\-]\s*/i, "")
+        .replace(/^\d{1,2}\.\s+/, "")
+        .replace(/\([^)]*\)\s*$/, "");
+      return cleanDashes(name);
+    };
+
+    const isFormulaOrCutoffStart = (line) =>
+      /^(?:[A-Z]\.\s*)?(?:Formula|Cut[\s\u2013\u2014-]?Off|Julat\s+Skor|Pemarkahan|Scoring\b)/i.test(line);
+
+    const hasMetadataBelow = rawLines
+      .slice(1, 5)
+      .some(
+        (l) =>
+          /^(?:sasaran|penerangan|skala|jumlah\s+soalan|kod)\s*[:\-]/i.test(l) ||
+          /^[A-Z]\.\s+Senarai/i.test(l) ||
+          isComponentHeading(l)
+      );
+
+    let startIdx = 0;
+    const firstLine = rawLines[0];
+    if (/^(?:tajuk|title)\s*[:\-]/i.test(firstLine)) {
+      detectedTitle = cleanDashes(firstLine.replace(/^(?:tajuk|title)\s*[:\-]\s*/i, ""));
+      startIdx = 1;
+    } else if (/^#\s+/.test(firstLine)) {
+      detectedTitle = cleanDashes(firstLine.replace(/^#\s+/, ""));
+      startIdx = 1;
+    } else if (hasMetadataBelow && !/^##/.test(firstLine)) {
+      detectedTitle = cleanDashes(firstLine.replace(/^\d{1,2}\.\s+/, ""));
+      startIdx = 1;
+    }
+
+    const pushQuestion = (rawQ, forceReverse = false) => {
+      let text = String(rawQ || "").trim();
+      if (!text) return;
+      const revRegex =
+        /\[(?:reverse[^\]]*|r|songsang[^\]]*)\]|\((?:reverse[^\)]*|songsang[^\)]*)\)/gi;
+      const hasInlineReverse = revRegex.test(text);
+      text = text.replace(revRegex, "").trim();
+      text = text.replace(/^(?:[-*\u2022]\s+|\d{1,2}[.)]\s+)/, "").trim();
+      text = cleanDashes(text);
+      if (text.length < 3) return;
+
+      const isTextType = detectedScale === "short_text" || detectedScale === "long_text";
+      const qId = makeId("q");
+      const optsList = isTextType
+        ? []
+        : currentOptionsTemplate
+          ? cloneOptionsFromTemplate(currentOptionsTemplate, qId)
+          : buildOptionsForScale(detectedScale, qId);
+      questions.push({
+        id: qId,
+        type: isTextType ? detectedScale : "likert",
+        component: currentComponent,
+        text,
+        helpText: "",
+        required: true,
+        reverseScored: !isTextType && (forceReverse || hasInlineReverse),
+        options: optsList,
+      });
+    };
+
+    for (let i = startIdx; i < rawLines.length; i += 1) {
+      const line = rawLines[i];
+
+      if (/^(?:tajuk|title)\s*[:\-]/i.test(line)) {
+        detectedTitle = cleanDashes(line.replace(/^(?:tajuk|title)\s*[:\-]\s*/i, ""));
+        continue;
+      }
+      if (/^(?:kod|code)\s*[:\-]/i.test(line)) {
+        detectedCode = cleanDashes(line.replace(/^(?:kod|code)\s*[:\-]\s*/i, "")).slice(0, 24);
+        continue;
+      }
+      if (/^(?:sasaran|penerangan|description)\s*[:\-]/i.test(line)) {
+        const cleanMeta = cleanDashes(line);
+        detectedDesc = detectedDesc ? `${detectedDesc} ${cleanMeta}` : cleanMeta;
+        if (detectedScale !== "short_text" && detectedScale !== "long_text" && !/gabungan/i.test(line)) {
+          const parsedTpl = buildScaleTemplateFromSpec(line);
+          if (parsedTpl) {
+            currentOptionsTemplate = parsedTpl;
+          } else if (/0\s*[-\u2013\u2014]\s*3|0\s+hingga\s+3/i.test(line)) {
+            detectedScale = "freq4";
+            currentOptionsTemplate = LIKERT_PRESETS.freq4.options;
+          } else if (/0\s*[-\u2013\u2014]\s*4|0\s+hingga\s+4/i.test(line)) {
+            detectedScale = "stress5";
+            currentOptionsTemplate = LIKERT_PRESETS.stress5.options;
+          } else if (/1\s*[-\u2013\u2014]\s*5|1\s+hingga\s+5/i.test(line)) {
+            detectedScale = "agree5";
+            currentOptionsTemplate = LIKERT_PRESETS.agree5.options;
+          }
+        }
+        continue;
+      }
+      if (/^[A-Z]\.\s+Senarai/i.test(line)) {
+        continue;
+      }
+      if (isFormulaOrCutoffStart(line)) {
+        mode = "cutoffs";
+        continue;
+      }
+
+      // Header row for cut-off table
+      if (
+        /(?:low|rendah)/i.test(line) &&
+        /(?:moderate|sederhana)/i.test(line) &&
+        /(?:high|tinggi)/i.test(line) &&
+        (/\t|\|/.test(line) || /komponen/i.test(line))
+      ) {
+        mode = "cutoffs";
+        const cols = line.split(/\t|\|/).map((c) => cleanDashes(c)).filter(Boolean);
+        const foundLabels = cols.filter((c) =>
+          /(?:low|rendah|moderate|sederhana|high|tinggi)/i.test(c)
+        );
+        if (foundLabels.length >= 2) bandHeaders = foundLabels;
+        continue;
+      }
+
+      if (mode === "cutoffs") {
+        const rangeMatches = [...line.matchAll(/(\d+)\s*[-\u2013\u2014]\s*(\d+)/g)].map((m) => ({
+          min: Number(m[1]),
+          max: Number(m[2]),
+          index: m.index,
+        }));
+
+        if (rangeMatches.length >= 2) {
+          const cols = line.split(/\t|\|/).map((c) => cleanDashes(c)).filter(Boolean);
+          let rowName = cols.length > 1
+            ? cols[0]
+            : cleanDashes(line.slice(0, rangeMatches[0].index));
+          rowName = rowName.replace(/\([^)]*item[^)]*\)/gi, "").trim();
+
+          let ranges = rangeMatches;
+          if (
+            ranges.length >= 3 &&
+            ranges[0].min <= ranges[1].min &&
+            ranges[0].max >= ranges[ranges.length - 1].max
+          ) {
+            ranges = ranges.slice(1);
+          }
+
+          const bands = ranges.map((r, idx) => ({
+            id: makeId("band"),
+            min: r.min,
+            max: r.max,
+            label: bandHeaders[idx] || `Tahap ${idx + 1}`,
+            description: "",
+          }));
+
+          if (/^(?:total|jumlah|keseluruhan)/i.test(rowName)) {
+            scoreBands.length = 0;
+            bands.forEach((b) => scoreBands.push(b));
+          } else if (rowName) {
+            subscales.push({
+              id: makeId("sub"),
+              name: rowName,
+              bands,
+            });
+          }
+          continue;
+        }
+
+        // Single-band line: e.g. "16-36: Rendah (Low)"
+        const singleBand = line.match(/^(\d+)\s*[-\u2013\u2014]\s*(\d+)\s*[:=]\s*(.+)$/);
+        if (singleBand) {
+          scoreBands.push({
+            id: makeId("band"),
+            min: Number(singleBand[1]),
+            max: Number(singleBand[2]),
+            label: cleanDashes(singleBand[3]),
+            description: "",
+          });
+        }
+        continue;
+      }
+
+      // Questions mode
+      if (isComponentHeading(line)) {
+        currentComponent = extractComponentName(line);
+        sectionReverse = false;
+        if (detectedScale !== "short_text" && detectedScale !== "long_text") {
+          const compScale = buildScaleTemplateFromSpec(line);
+          if (compScale && (!currentOptionsTemplate || currentOptionsTemplate.length !== compScale.length)) {
+            currentOptionsTemplate = compScale;
+          }
+        }
+        continue;
+      }
+
+      let workingLine = line;
+
+      // Sub-section directive line: e.g. "Sub-bahagian A: Skala 1-5 (...) - SEMUA REVERSE (6 - x): 20. ..."
+      const subMatch = workingLine.match(
+        /^((?:sub[\s-]?bahagian|sub[\s-]?section|bahagian)\b[^:]*:(?:[^:]|\([^)]*\))*?)(?::\s*(\d{1,2}\.\s+.*)|\s+(\d{1,2}\.\s+.*)|$)/i
+      );
+      if (subMatch) {
+        const directive = subMatch[1];
+        if (detectedScale !== "short_text" && detectedScale !== "long_text") {
+          const subTpl = buildScaleTemplateFromSpec(directive);
+          if (subTpl) currentOptionsTemplate = subTpl;
+        }
+        if (/(?:semua\s+reverse|all\s+reverse|semua\s+songsang)/i.test(directive)) {
+          sectionReverse = true;
+        } else if (/(?:skor\s+biasa|normal\s+scor|bukan\s+reverse)/i.test(directive)) {
+          sectionReverse = false;
+        }
+        workingLine = (subMatch[2] || subMatch[3] || "").trim();
+        if (!workingLine) continue;
+      }
+
+      // Leading parenthetical scale / reverse directive: e.g. "(Skala 1-4: 1 = ... hingga 4 = ...) 11. ..."
+      let safety = 0;
+      while (workingLine.startsWith("(") && safety < 3) {
+        safety += 1;
+        const parenMatch = workingLine.match(/^\(([^)]+)\)\s*(.*)$/);
+        if (!parenMatch) break;
+        const note = parenMatch[1];
+        const isScaleOrRevNote =
+          /(?:skala|scale|\d+\s*=\s*.+\s+(?:hingga|to)\s+\d+\s*=|reverse|songsang|skor\s+biasa)/i.test(
+            note
+          );
+        if (!isScaleOrRevNote) break;
+
+        if (detectedScale !== "short_text" && detectedScale !== "long_text") {
+          const noteTpl = buildScaleTemplateFromSpec(note);
+          if (noteTpl) currentOptionsTemplate = noteTpl;
+        }
+        if (/(?:semua|all).*(?:reverse|songsang)/i.test(note)) {
+          sectionReverse = true;
+        } else if (/(?:skor\s+biasa|normal\s+scor)/i.test(note)) {
+          sectionReverse = false;
+        }
+        workingLine = parenMatch[2].trim();
+      }
+      if (!workingLine) continue;
+
+      // Split multiple inline numbered questions on one line (e.g. "11. ... 12. ... [REVERSE]")
+      const numberedStarts = [...workingLine.matchAll(/(?:^|\s)(\d{1,2}\.\s+)/g)];
+      if (numberedStarts.length >= 2) {
+        const chunks = workingLine.split(/\s+(?=\d{1,2}\.\s+)/);
+        chunks.forEach((chunk) => pushQuestion(chunk, sectionReverse));
+      } else {
+        pushQuestion(workingLine, sectionReverse);
+      }
+    }
+
+    if (questions.length === 0) {
+      return {
+        ok: false,
+        error: "Tiada soalan dapat dikesan. Pastikan setiap soalan ditulis dengan jelas.",
+      };
+    }
+
+    const finalTitle =
+      cleanDashes(opts.title) || detectedTitle || "Kaji Selidik Baharu";
+    const finalCode =
+      cleanDashes(opts.code) || detectedCode || makeShortCode(finalTitle, "BARU");
+    const isTextOnly = detectedScale === "short_text" || detectedScale === "long_text";
+
+    const survey = normalizeSurvey(
+      {
+        id: makeId("survey"),
+        programId,
+        code: finalCode,
+        title: finalTitle,
+        status: defaultStatus,
+        isStarterTemplate: false,
+        collectRespondentInfo: true,
+        scoringEnabled: isTextOnly ? false : scoringOpt,
+        description: detectedDesc,
+        questions,
+        subscales,
+        scoreBands,
+      },
+      programId
+    );
+
+    return { ok: true, survey };
+  }
+
+  function openQuickGenModal() {
+    if (!dom.quickGenModal) return;
+    state.lastFocusedElement = document.activeElement;
+    const activeProg = getActiveAdminProgram();
+    if (dom.qgenProgram) {
+      dom.qgenProgram.innerHTML = state.programs
+        .map(
+          (p) =>
+            `<option value="${escapeHtml(p.id)}" ${activeProg && p.id === activeProg.id ? "selected" : ""}>${escapeHtml(p.title)} (${escapeHtml(p.code)})</option>`
+        )
+        .join("");
+      if (activeProg) dom.qgenProgram.value = activeProg.id;
+    }
+    if (dom.qgenTitle) dom.qgenTitle.value = "";
+    if (dom.qgenCode) dom.qgenCode.value = "";
+    if (dom.qgenInput) dom.qgenInput.value = "";
+    if (dom.qgenScale) dom.qgenScale.value = "agree5";
+    if (dom.qgenStatus) dom.qgenStatus.value = "active";
+    if (dom.qgenScoring) dom.qgenScoring.checked = true;
+    if (dom.qgenPreviewBox) dom.qgenPreviewBox.classList.add("hidden");
+    if (dom.qgenError) {
+      dom.qgenError.textContent = "";
+      dom.qgenError.classList.add("hidden");
+    }
+    dom.quickGenModal.classList.remove("hidden");
+    if (dom.qgenInput && typeof dom.qgenInput.focus === "function") {
+      dom.qgenInput.focus();
+    }
+  }
+
+  function closeQuickGenModal() {
+    if (!dom.quickGenModal) return;
+    dom.quickGenModal.classList.add("hidden");
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus();
+    }
+  }
+
+  function updateQuickGenPreview() {
+    if (!dom.qgenInput || !dom.qgenPreviewBox) return;
+    const raw = dom.qgenInput.value.trim();
+    if (!raw) {
+      dom.qgenPreviewBox.classList.add("hidden");
+      if (dom.qgenError) dom.qgenError.classList.add("hidden");
+      return;
+    }
+
+    const res = parseQuickSurveyInput(raw, {
+      programId: dom.qgenProgram ? dom.qgenProgram.value : undefined,
+      scaleKey: dom.qgenScale ? dom.qgenScale.value : "agree5",
+      status: dom.qgenStatus ? dom.qgenStatus.value : "active",
+      scoringEnabled: dom.qgenScoring ? dom.qgenScoring.checked : true,
+      title: dom.qgenTitle ? dom.qgenTitle.value : "",
+      code: dom.qgenCode ? dom.qgenCode.value : "",
+    });
+
+    if (!res.ok) {
+      dom.qgenPreviewBox.classList.add("hidden");
+      if (dom.qgenError) {
+        dom.qgenError.textContent = res.error;
+        dom.qgenError.classList.remove("hidden");
+      }
+      return;
+    }
+
+    if (dom.qgenError) {
+      dom.qgenError.textContent = "";
+      dom.qgenError.classList.add("hidden");
+    }
+
+    const s = res.survey;
+    const revCount = s.questions.filter((q) => q.reverseScored).length;
+    const compSet = new Set(s.questions.map((q) => q.component).filter(Boolean));
+    const bounds = computeSurveyScoreBounds(s);
+    const parts = [`${s.questions.length} soalan`];
+    if (compSet.size > 0) parts.push(`${compSet.size} komponen`);
+    if (revCount > 0) parts.push(`${revCount} skor songsang`);
+    if (s.scoringEnabled && bounds.scoredCount > 0) parts.push(`julat ${bounds.min}-${bounds.max}`);
+    if (s.subscales.length > 0) parts.push(`${s.subscales.length} cut-off komponen`);
+    if (s.scoreBands.length > 0) parts.push(`${s.scoreBands.length} julat skor`);
+
+    dom.qgenPreviewSummary.textContent = `Dikesan: ${s.title} (${s.code}) | ${parts.join(" · ")}`;
+    const sampleItems = s.questions.slice(0, 4).map((q, idx) => {
+      const tags = [];
+      if (q.component) tags.push(q.component);
+      if (q.reverseScored) tags.push("Skor songsang");
+      const suffix = tags.length > 0 ? ` [${tags.join(", ")}]` : "";
+      return `<li>${idx + 1}. ${escapeHtml(q.text)}${escapeHtml(suffix)}</li>`;
+    });
+    if (s.questions.length > 4) {
+      sampleItems.push(`<li>... dan ${s.questions.length - 4} lagi soalan</li>`);
+    }
+    dom.qgenPreviewList.innerHTML = sampleItems.join("");
+    dom.qgenPreviewBox.classList.remove("hidden");
   }
 
   /* ==================== VIEW C: BUILDER (KANBAN + EDITOR) ==================== */
@@ -2045,15 +3344,31 @@
 
     dom.programEditorInner.classList.add("hidden");
     dom.builderEditorInner.classList.remove("hidden");
-    dom.editorBreadcrumb.textContent = `${program.code} / ${survey.code}`;
+    const isViewScope = state.surveyEditorScope === "view";
+    const scopeTag = isViewScope ? "Lihat & Pemarkahan" : "Edit Soalan";
+    dom.editorBreadcrumb.textContent = `${program.code} / ${survey.code} · ${scopeTag}`;
     dom.editorHeadCode.textContent = `${program.code} / ${survey.code}`;
     dom.editorHeadTitle.textContent = survey.title;
     dom.previewSurveyBtn.disabled = survey.questions.length === 0;
 
+    if (dom.switchToEditSurveyBtn) {
+      dom.switchToEditSurveyBtn.classList.toggle("hidden", !isViewScope);
+    }
+    if (dom.previewSurveyBtn) dom.previewSurveyBtn.classList.toggle("hidden", isViewScope);
+    if (dom.exportOneBtn) dom.exportOneBtn.classList.toggle("hidden", isViewScope);
+    if (dom.deleteSurveyBtn) dom.deleteSurveyBtn.classList.toggle("hidden", isViewScope);
+    if (dom.builderTabBar) dom.builderTabBar.classList.toggle("hidden", !isViewScope);
+    if (dom.tabQuestions) dom.tabQuestions.classList.toggle("hidden", isViewScope);
+
     const respCount = getResponsesForSurvey(survey.id).length;
     dom.tabResponseCount.textContent = String(respCount);
 
-    setBuilderTab(state.builderTab, false);
+    if (isViewScope) {
+      const viewTab = state.builderTab === "scoring" ? "scoring" : "responses";
+      setBuilderTab(viewTab, false);
+    } else {
+      setBuilderTab("questions", false);
+    }
     populateSettingsForm(survey);
     renderBuilderQuestions(survey);
     renderScoringTab(survey);
@@ -2216,7 +3531,7 @@
         </div>
         <div class="admin-survey-row-actions">
           <button type="button" class="admin-row-btn admin-row-btn-edit" data-builder-edit-survey="${escapeHtml(survey.id)}">Edit Soalan</button>
-          <button type="button" class="admin-row-btn admin-row-btn-test" data-builder-preview-survey="${escapeHtml(survey.id)}" ${survey.questions.length === 0 ? "disabled" : ""}>Uji</button>
+          <button type="button" class="admin-row-btn admin-row-btn-view" data-builder-view-survey="${escapeHtml(survey.id)}">Lihat</button>
           <select class="admin-row-move" data-move-survey="${escapeHtml(survey.id)}" aria-label="Pindah ${escapeHtml(survey.title)} ke program">
             ${moveOptions}
           </select>
@@ -2310,6 +3625,9 @@
                 <select id="preset_${escapeHtml(q.id)}" class="preset-select" data-q-preset="${idx}">
                   <option value="">Pilih templat skala...</option>
                   <option value="agree5">1-5 Setuju</option>
+                  <option value="willing5">1-5 Kesanggupan</option>
+                  <option value="likely4">1-4 Kemungkinan</option>
+                  <option value="helpful4">1-4 Membantu</option>
                   <option value="freq4">0-3 Kekerapan</option>
                   <option value="stress5">0-4 Tekanan</option>
                 </select>
@@ -2408,7 +3726,7 @@
                 .join("")}
             </select>
           </div>
-          <div class="field-group field-span-full">
+          <div class="field-group">
             <label for="qhelp_${escapeHtml(q.id)}">Nota Bantuan (pilihan)</label>
             <input
               type="text"
@@ -2416,6 +3734,16 @@
               value="${escapeHtml(q.helpText)}"
               data-q-help="${idx}"
               placeholder="Arahan tambahan ringkas untuk responden"
+            />
+          </div>
+          <div class="field-group">
+            <label for="qcomp_${escapeHtml(q.id)}">Komponen / Subskala (pilihan)</label>
+            <input
+              type="text"
+              id="qcomp_${escapeHtml(q.id)}"
+              value="${escapeHtml(q.component || "")}"
+              data-q-component="${idx}"
+              placeholder="Contoh: Self-Help Strategies"
             />
           </div>
         </div>
@@ -2443,6 +3771,17 @@
     dom.scoringEnabledContent.classList.remove("hidden");
     updateScoringBoundsDisplay(survey);
     validateScoreBands(survey);
+
+    if (dom.scoringSubscalesCard && dom.scoringSubscalesList) {
+      const refHtml = renderCutoffReferenceTableHtml(survey);
+      if (!refHtml) {
+        dom.scoringSubscalesCard.classList.add("hidden");
+        dom.scoringSubscalesList.innerHTML = "";
+      } else {
+        dom.scoringSubscalesCard.classList.remove("hidden");
+        dom.scoringSubscalesList.innerHTML = refHtml;
+      }
+    }
 
     dom.scoreBandsList.innerHTML = "";
     if (survey.scoreBands.length === 0) {
@@ -2529,23 +3868,31 @@
     dom.responsesList.innerHTML = "";
     if (list.length === 0) {
       dom.responsesEmpty.classList.remove("hidden");
-      return;
+    } else {
+      dom.responsesEmpty.classList.add("hidden");
     }
 
-    dom.responsesEmpty.classList.add("hidden");
-
-    list.forEach((rec) => {
+    list.forEach((rec, recIdx) => {
       const details = document.createElement("details");
       details.className = "response-card";
+      if (recIdx === 0) details.open = true;
 
-      const name = rec.respondent?.name || "Responden tanpa nama";
+      const name =
+        rec.respondent?.name ||
+        (rec.answers?.[0]?.type === "short_text" && rec.answers[0].displayValue !== "(Tiada jawapan)"
+          ? rec.answers[0].displayValue
+          : "Responden tanpa nama");
       const dt = new Date(rec.submittedAt);
       const dateText = Number.isNaN(dt.getTime())
         ? rec.submittedAt
         : dt.toLocaleString("ms-MY");
 
+      const pctPiece =
+        rec.scorePercent !== null && rec.scorePercent !== undefined
+          ? `/${rec.scoreMax} (${rec.scorePercent}%)`
+          : "";
       const scoreBadge = rec.scoringEnabled
-        ? `<span class="response-score-pill">Skor: ${escapeHtml(rec.totalScore)} (${escapeHtml(rec.bandLabel || "-")})</span>`
+        ? `<span class="response-score-pill">Skor: ${escapeHtml(rec.totalScore)}${escapeHtml(pctPiece)}${rec.bandLabel ? ` · ${escapeHtml(rec.bandLabel)}` : ""}</span>`
         : `<span class="pill pill-muted">Tiada skor</span>`;
 
       const metaHtml = rec.respondent
@@ -2557,6 +3904,11 @@
           </div>
         `
         : "";
+
+      const subscalesHtml =
+        rec.scoringEnabled && Array.isArray(rec.subscaleResults) && rec.subscaleResults.length > 0
+          ? `<div class="result-subscales">${renderSubscaleRowsHtml(rec.subscaleResults, rec, survey)}</div>`
+          : "";
 
       const answersHtml = (rec.answers || [])
         .map(
@@ -2575,16 +3927,47 @@
             <span class="response-name">${escapeHtml(name)}</span>
             <span class="response-date">${escapeHtml(dateText)}</span>
           </span>
-          ${scoreBadge}
+          <span class="response-summary-right">
+            ${scoreBadge}
+            <span class="response-view-cue" aria-hidden="true"></span>
+          </span>
         </summary>
         <div class="response-body">
           ${metaHtml}
+          ${subscalesHtml}
           ${answersHtml}
         </div>
       `;
 
       dom.responsesList.appendChild(details);
     });
+
+    if (survey.questions.length > 0) {
+      const qRef = document.createElement("details");
+      qRef.className = "response-questions-ref";
+      if (list.length === 0) qRef.open = true;
+      const qItemsHtml = survey.questions
+        .map((q, idx) => {
+          const tags = [QUESTION_TYPE_LABELS[q.type] || q.type];
+          if (q.component) tags.push(q.component);
+          if (q.reverseScored) tags.push("Skor songsang");
+          return `
+            <div class="response-answer-item">
+              <p class="response-answer-q">${idx + 1}. ${escapeHtml(q.text || "Soalan tanpa teks")}</p>
+              <p class="response-answer-a">${escapeHtml(tags.join(" · "))}</p>
+            </div>
+          `;
+        })
+        .join("");
+      qRef.innerHTML = `
+        <summary>
+          <span>Senarai Soalan Kaji Selidik (${survey.questions.length} soalan)</span>
+          <span class="meta-text">Rujukan</span>
+        </summary>
+        <div class="response-questions-ref-body">${qItemsHtml}</div>
+      `;
+      dom.responsesList.appendChild(qRef);
+    }
   }
 
   /* ==================== CREATE HELPERS ==================== */
@@ -2609,6 +3992,7 @@
     };
     state.surveys.push(newSurvey);
     state.selectedBuilderSurveyId = newSurvey.id;
+    state.surveyEditorScope = "edit";
     state.builderViewMode = "survey";
     state.builderTab = "questions";
     saveSurveys();
@@ -2644,6 +4028,7 @@
     if (list.length === 0) return;
 
     const program = getProgramById(survey.programId);
+    const subs = Array.isArray(survey.subscales) ? survey.subscales : [];
     const headers = [
       "Tarikh Hantar",
       "Program",
@@ -2652,8 +4037,13 @@
       "Email",
       "Telefon",
       "Jumlah Skor",
+      "Peratus (%)",
       "Kategori",
     ];
+    subs.forEach((sub) => {
+      headers.push(`${sub.name} (Skor)`);
+      headers.push(`${sub.name} (Tahap)`);
+    });
     survey.questions.forEach((q, idx) => {
       headers.push(`S${idx + 1}: ${q.text}`);
     });
@@ -2668,8 +4058,16 @@
         rec.respondent?.email || "",
         rec.respondent?.phone || "",
         rec.scoringEnabled ? rec.totalScore : "",
+        rec.scoringEnabled && rec.scorePercent !== null && rec.scorePercent !== undefined
+          ? `${rec.scorePercent}%`
+          : "",
         rec.scoringEnabled ? rec.bandLabel : "",
       ];
+      subs.forEach((sub) => {
+        const subMatch = (rec.subscaleResults || []).find((sr) => sr.name === sub.name);
+        base.push(subMatch ? subMatch.score : "");
+        base.push(subMatch ? subMatch.bandLabel : "");
+      });
       survey.questions.forEach((q) => {
         const match = (rec.answers || []).find((a) => a.questionId === q.id);
         base.push(match ? match.displayValue : "");
@@ -3103,7 +4501,8 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      if (dom.passcodeModal && !dom.passcodeModal.classList.contains("hidden")) closePasscodeModal();
+      if (dom.quickGenModal && !dom.quickGenModal.classList.contains("hidden")) closeQuickGenModal();
+      else if (dom.passcodeModal && !dom.passcodeModal.classList.contains("hidden")) closePasscodeModal();
       else if (dom.saveModal && !dom.saveModal.classList.contains("hidden")) closeSaveModal();
       else if (dom.confirmModal && !dom.confirmModal.classList.contains("hidden")) closeConfirmModal();
       else if (dom.resultModal && !dom.resultModal.classList.contains("hidden")) closeResultModal();
@@ -3259,6 +4658,82 @@
       });
     }
 
+    if (dom.openQuickGenBtn) {
+      dom.openQuickGenBtn.addEventListener("click", openQuickGenModal);
+    }
+    if (dom.qgenCancelBtn) {
+      dom.qgenCancelBtn.addEventListener("click", closeQuickGenModal);
+    }
+    if (dom.quickGenModal) {
+      dom.quickGenModal.addEventListener("click", (e) => {
+        if (e.target === dom.quickGenModal) closeQuickGenModal();
+      });
+    }
+    if (dom.qgenSampleBtn) {
+      dom.qgenSampleBtn.addEventListener("click", () => {
+        if (!dom.qgenInput) return;
+        dom.qgenInput.value = [
+          "1. Skala Kesejahteraan Diri (SKD-5)",
+          "Sasaran: Peserta Program | Skala: Likert 1 - 5",
+          "",
+          "## Ketenangan Emosi",
+          "1. Saya dapat mengawal perasaan walaupun menghadapi tekanan.",
+          "2. Saya mudah berasa gelisah tanpa sebab yang jelas. [REVERSE]",
+          "",
+          "## Sokongan Sosial",
+          "3. Saya tahu kepada siapa perlu dirujuk jika menghadapi masalah.",
+          "4. Saya bersedia mendengar masalah rakan dengan tenang.",
+          "5. Saya selesa berkongsi perasaan dengan keluarga atau kaunselor.",
+          "",
+          "Cut-Off",
+          "5-11: Rendah (Low)",
+          "12-18: Sederhana (Moderate)",
+          "19-25: Tinggi (High)",
+        ].join("\n");
+        updateQuickGenPreview();
+        dom.qgenInput.focus();
+      });
+    }
+    [dom.qgenInput, dom.qgenScale, dom.qgenTitle, dom.qgenCode, dom.qgenScoring].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("input", updateQuickGenPreview);
+      el.addEventListener("change", updateQuickGenPreview);
+    });
+    if (dom.quickGenForm) {
+      dom.quickGenForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = parseQuickSurveyInput(dom.qgenInput ? dom.qgenInput.value : "", {
+          programId: dom.qgenProgram ? dom.qgenProgram.value : undefined,
+          scaleKey: dom.qgenScale ? dom.qgenScale.value : "agree5",
+          status: dom.qgenStatus ? dom.qgenStatus.value : "active",
+          scoringEnabled: dom.qgenScoring ? dom.qgenScoring.checked : true,
+          title: dom.qgenTitle ? dom.qgenTitle.value : "",
+          code: dom.qgenCode ? dom.qgenCode.value : "",
+        });
+        if (!res.ok) {
+          if (dom.qgenError) {
+            dom.qgenError.textContent = res.error;
+            dom.qgenError.classList.remove("hidden");
+          }
+          return;
+        }
+        const created = res.survey;
+        state.surveys.push(created);
+        state.selectedBuilderProgramId = created.programId;
+        state.adminProgramFilter = created.programId;
+        state.selectedBuilderSurveyId = created.id;
+        state.surveyEditorScope = "edit";
+        state.builderViewMode = "survey";
+        state.builderTab = "questions";
+        saveSurveys();
+        closeQuickGenModal();
+        renderBuilder();
+        openSaveModal(
+          `Kaji selidik "${created.title}" (${created.questions.length} soalan) berjaya dijana.`
+        );
+      });
+    }
+
     if (dom.adminStatusFilterBar) {
       dom.adminStatusFilterBar.addEventListener("click", (e) => {
         const chip = e.target.closest ? e.target.closest("[data-admin-status]") : null;
@@ -3324,6 +4799,7 @@
 
     dom.builderKanbanBoard.addEventListener("click", (e) => {
       const editSurveyBtn = e.target.closest("[data-builder-edit-survey]");
+      const viewSurveyBtn = e.target.closest("[data-builder-view-survey]");
       const previewBtn = e.target.closest("[data-builder-preview-survey]");
       const editProgBtn = e.target.closest("[data-edit-program]");
       const addInProgBtn = e.target.closest("[data-add-survey-program]");
@@ -3335,6 +4811,18 @@
         state.selectedBuilderProgramId = s.programId;
         state.adminProgramFilter = s.programId;
         state.selectedBuilderSurveyId = s.id;
+        state.surveyEditorScope = "edit";
+        state.builderTab = "questions";
+        state.builderViewMode = "survey";
+        renderBuilder();
+      } else if (viewSurveyBtn) {
+        const s = getSurveyById(viewSurveyBtn.dataset.builderViewSurvey);
+        if (!s) return;
+        state.selectedBuilderProgramId = s.programId;
+        state.adminProgramFilter = s.programId;
+        state.selectedBuilderSurveyId = s.id;
+        state.surveyEditorScope = "view";
+        state.builderTab = "responses";
         state.builderViewMode = "survey";
         renderBuilder();
       } else if (previewBtn) {
@@ -3532,6 +5020,14 @@
     });
 
     // Survey editor header
+    if (dom.switchToEditSurveyBtn) {
+      dom.switchToEditSurveyBtn.addEventListener("click", () => {
+        state.surveyEditorScope = "edit";
+        state.builderTab = "questions";
+        renderBuilder();
+      });
+    }
+
     dom.saveSurveyBtn.addEventListener("click", () => {
       const s = getSelectedBuilderSurvey();
       if (!s) return;
@@ -3615,24 +5111,30 @@
       );
     });
 
-    // Tabs + keyboard nav
-    const tabBtns = [dom.tabQuestions, dom.tabScoring, dom.tabResponses];
-    const tabKeys = ["questions", "scoring", "responses"];
-    tabBtns.forEach((btn, idx) => {
-      btn.addEventListener("click", () => setBuilderTab(tabKeys[idx], false));
+    // Tabs + keyboard nav (respects visible tabs in current scope)
+    const tabEntries = [
+      { key: "questions", btn: dom.tabQuestions },
+      { key: "responses", btn: dom.tabResponses },
+      { key: "scoring", btn: dom.tabScoring },
+    ];
+    tabEntries.forEach(({ key, btn }) => {
+      btn.addEventListener("click", () => setBuilderTab(key, false));
       btn.addEventListener("keydown", (e) => {
+        const visible = tabEntries.filter((t) => !t.btn.classList.contains("hidden"));
+        const curIdx = visible.findIndex((t) => t.key === key);
+        if (curIdx === -1 || visible.length < 2) return;
         if (e.key === "ArrowRight") {
           e.preventDefault();
-          setBuilderTab(tabKeys[(idx + 1) % tabKeys.length], true);
+          setBuilderTab(visible[(curIdx + 1) % visible.length].key, true);
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
-          setBuilderTab(tabKeys[(idx - 1 + tabKeys.length) % tabKeys.length], true);
+          setBuilderTab(visible[(curIdx - 1 + visible.length) % visible.length].key, true);
         } else if (e.key === "Home") {
           e.preventDefault();
-          setBuilderTab(tabKeys[0], true);
+          setBuilderTab(visible[0].key, true);
         } else if (e.key === "End") {
           e.preventDefault();
-          setBuilderTab(tabKeys[tabKeys.length - 1], true);
+          setBuilderTab(visible[visible.length - 1].key, true);
         }
       });
     });
@@ -3764,6 +5266,9 @@
         saveSurveys();
       } else if (t.dataset.qHelp !== undefined) {
         s.questions[Number(t.dataset.qHelp)].helpText = t.value;
+        saveSurveys();
+      } else if (t.dataset.qComponent !== undefined) {
+        s.questions[Number(t.dataset.qComponent)].component = t.value.trim();
         saveSurveys();
       } else if (t.dataset.optLabel !== undefined) {
         const [qi, oi] = t.dataset.optLabel.split(":").map(Number);
@@ -3946,7 +5451,9 @@
       const s = getSelectedBuilderSurvey();
       if (!s) return;
       if (s.questions.length === 0) {
-        setBuilderTab("questions", false);
+        state.surveyEditorScope = "edit";
+        state.builderTab = "questions";
+        renderBuilder();
         showGlobalAlert("Tambah sekurang-kurangnya satu soalan dahulu.", "ochre");
         return;
       }
